@@ -228,3 +228,9 @@ footer{padding:20px 0 64px}}
 
 figcaption{margin-top:14px;font:400 13px/1.45 var(--sans);color:var(--tertiary)}
 .scr[hidden],.answer[hidden]{display:none}
+.cover-num{margin-top:30px;font:650 12px/1 var(--sans);letter-spacing:.08em;color:var(--copper)}
+.cover-num+.cover-head{margin-top:8px}
+.s9{background:#B9C3CC}.s9::after{background:linear-gradient(#22262E 0 0) 50% 20%/76% 2px no-repeat,linear-gradient(#22262E 0 0) 50% 80%/76% 2px no-repeat,radial-gradient(circle at 50% 50%,#F0EDE6 0 18%,transparent 19%)}
+.tv-shot{margin-top:36px;max-width:1040px}
+.tv-shot img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid #222}
+.tv-shot figcaption{color:#9A978F}
