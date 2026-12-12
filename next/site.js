@@ -1,4 +1,4 @@
-// orrismusic.com: the specimen issue's small interactions. Progressive: without this file every
+// orrismusic.com: the example issue's small interactions. Progressive: without this file every
 // section still reads (pages stack, card notes hidden behind a button, first Ask answer shown).
 // No analytics, no requests.
 document.documentElement.classList.add('js');
@@ -40,7 +40,7 @@ document.querySelectorAll('[data-card]').forEach((card) => {
   card.addEventListener('click', () => card.setAttribute('aria-expanded', card.getAttribute('aria-expanded') !== 'true'));
 });
 
-// 05 · Ask chips set a pre-written specimen answer; nothing is sent
+// 05 · Ask chips set a pre-written example answer; nothing is sent
 document.querySelectorAll('[data-ask]').forEach((ask) => {
   const chips = ask.querySelectorAll('[data-chip]');
   const answers = ask.querySelectorAll('[data-answer]');
