@@ -227,3 +227,4 @@ footer{padding:20px 0 64px}}
 @media (prefers-reduced-motion:reduce){.js .beats li{transition:none}.recpage>div{transition:none}}
 
 figcaption{margin-top:14px;font:400 13px/1.45 var(--sans);color:var(--tertiary)}
+.scr[hidden],.answer[hidden]{display:none}
