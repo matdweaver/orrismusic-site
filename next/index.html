@@ -8,7 +8,7 @@
 <title>Orris: a companion for the records you own</title>
 <meta name="description" content="Orris reads your record shelf and writes you an issue, like a small magazine: evenings of listening, built only from records already on it. For iPhone, iPad and Apple TV. Coming soon.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="site.css?v=5"></head>
+<link rel="stylesheet" href="site.css?v=6"></head>
 <body>
 <div class="wrap">
 <header class="mast">
@@ -228,6 +228,21 @@
       <figure class="tv-shot"><img src="tv-album.jpg" width="1920" height="1080" loading="lazy" alt="Orris on Apple TV on Side B, with Orris's note about the album."></figure>
     </div>
     <p class="caption on-dark">Orris on Apple TV, in its demo mode. The records are made up.</p>
+    <h3 class="viz-head on-dark">While a side plays, put on a visualizer.</h3>
+    <p class="lead on-dark narrow">Press Play/Pause on the remote and the screen gives way to one of three, and swipe to change. Each moves with the side, not the sound: where the needle is, and how much is left.</p>
+    <div class="viz">
+      <figure class="viz-item" data-video><video src="viz-groove.mp4" poster="viz-groove.jpg" muted loop playsinline preload="none" aria-label="The Groove: a record turning under a lamp, the stylus where the side really is."></video><button type="button" class="viz-play" aria-label="Play The Groove">▶</button>
+        <figcaption><b>The Groove</b>A record turning under a lamp, with the stylus where the side really is. The gaps between tracks fall where they do on yours.</figcaption></figure>
+      <figure class="viz-item" data-video><video src="viz-lava.mp4" poster="viz-lava.jpg" muted loop playsinline preload="none" aria-label="The Groove's other look, with slow coloured light drifting behind the record."></video><button type="button" class="viz-play" aria-label="Play The Groove, lava look">▶</button>
+        <figcaption><b>The Groove, lava</b>The same record with slow coloured light drifting behind it. Choose the look you like.</figcaption></figure>
+      <figure class="viz-item"><img src="viz-day.jpg" width="1280" height="720" loading="lazy" alt="The Day: a sky with clouds, the sun partway across, and the track below.">
+        <figcaption><b>The Day</b>The side as one day: the sun rises at the needle drop and sets at the run-out.</figcaption></figure>
+      <figure class="viz-item" data-video><video src="viz-night.mp4" poster="viz-night.jpg" muted loop playsinline preload="none" aria-label="Night between sides: stars, with Side B's tracks listed."></video><button type="button" class="viz-play" aria-label="Play the night between sides">▶</button>
+        <figcaption><b>Night</b>When the side ends it's night, and the stars come out while you turn the record.</figcaption></figure>
+      <figure class="viz-item"><img src="viz-title.jpg" width="1280" height="720" loading="lazy" alt="The Title: the track's name, very large, lit from left to right as the track plays.">
+        <figcaption><b>The Title</b>The track's name, very large, lit across as it plays.</figcaption></figure>
+    </div>
+
   </div>
 </section>
 
@@ -290,5 +305,5 @@
 </main>
 <footer>© 2026 Orris</footer>
 </div>
-<script src="site.js?v=4" defer></script>
+<script src="site.js?v=6" defer></script>
 </body></html>

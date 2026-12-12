@@ -76,3 +76,14 @@ document.querySelectorAll('[data-toggles]').forEach((group) => {
     if (on) page.classList.add(`show-${btn.dataset.show}`);
   }));
 });
+
+// 07 · visualizer clips play only when pressed (no autoplay; nothing moves on its own)
+document.querySelectorAll('[data-video]').forEach((fig) => {
+  const video = fig.querySelector('video');
+  const btn = fig.querySelector('.viz-play');
+  const label = btn.getAttribute('aria-label');
+  btn.addEventListener('click', () => {
+    if (video.paused) { video.play(); btn.textContent = '❚❚'; btn.setAttribute('aria-label', label.replace('Play', 'Pause')); }
+    else { video.pause(); btn.textContent = '▶'; btn.setAttribute('aria-label', label); }
+  });
+});
