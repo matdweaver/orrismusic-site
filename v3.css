@@ -561,3 +561,9 @@ html.v3{overflow-x:hidden}
   .pr-offer h3{display:none}
   .pr-offer p:not(.label){color:var(--ink);font-size:15px}
 }
+
+/* Refer a friend (owner 2026-12-13: both get three months of Orris Collector, up to four friends a year): one plain
+   line after the founding offer, under a hairline, in the plans' reading type. */
+.pr-refer{margin-top:40px;padding-top:20px;border-top:var(--hair) solid var(--rule);max-width:46em;font:400 17px/1.5 var(--serif);color:var(--reading)}
+.pr-refer b{font-weight:600;color:var(--ink)}
+@media (max-width:599px){.pr-refer{margin-top:20px;padding-top:14px;font-size:15px}}
