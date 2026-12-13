@@ -597,3 +597,29 @@ html.v3{overflow-x:hidden}
 }
 /* phones: the framed row shares the founding offer card's edges, its words inset like the card's */
 @media (max-width:599px){.pr-plan.is-collector{--pc-x:0px;padding:14px 16px;margin:6px 0}}
+
+/* Phone wording (owner 2026-12-13: "The text wrapping is awkward"): each feature on its own short line, the
+   300-record basis in one visible note under the plans. Wider screens keep the full sentences. */
+.pr-short,.pr-basis{display:none}
+.pr-list li{text-wrap:pretty}
+@media (max-width:599px){
+  .pr-long{display:none}
+  .pr-short{display:inline}
+  .pr-list{margin-top:4px}
+  .pr-list li{display:block;font-size:15.5px;line-height:1.45}
+  .pr-list li+li::before{content:none}
+  .pr-year{text-align:left;margin-top:0}
+  .pr-basis{display:block;margin-top:10px;font:400 12.5px/1.45 var(--sans);color:var(--tertiary)}
+  .pr-foot{margin-top:6px}
+  .pr-page{padding-top:28px}
+  .pr-page #h-pricing{font-size:36px}
+  .pr-bill{margin-top:14px}
+  .pr-bill+.pr-plans{margin-top:16px}
+}
+/* no one-word last lines: the pre-release line balances; the basis note and "Details" share a line */
+@media (max-width:599px){
+  .pr-pre{text-wrap:balance}
+  .pr-basis{display:inline-block;margin:12px 14px 0 0}
+  .pr-foot{display:inline-block;margin-top:12px;vertical-align:baseline}
+  .pr-foot[open]{display:block}
+}
