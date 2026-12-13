@@ -1,0 +1,58 @@
+/* One masthead for home and Why Orris (owner 2026-12-13: "the masthead needs treatment").
+   Small lockup left; the section links, a hairline and Why Orris as one group; the waitlist button. It sticks
+   to the top: clear over the first screen, then the page's own ground and a hairline once the page moves,
+   so it holds against the ring and the groove field. Solid ground, no blur. On home the small lockup waits
+   until the hero lockup has scrolled away, so the logo is never shown twice at once. */
+html{scroll-padding-top:76px}
+.mast-shell.m3{position:sticky;top:0;z-index:20;background:var(--tone,#1D1B25);box-shadow:0 1px 0 rgba(242,239,232,.08);
+  transition:background-color .45s ease,box-shadow .45s ease}
+html.mast-js .mast-shell.m3:not(.is-stuck){background-color:transparent;box-shadow:0 1px 0 transparent}
+.m3 .mast{display:flex;align-items:center;flex-wrap:nowrap;gap:20px;padding:16px 0;margin:0}
+.m3 .mast .lockup-art{visibility:visible;flex:none;opacity:1;transition:opacity .35s ease,visibility 0s}
+.m3 .mast .lockup-art .lockup-svg{height:26px}
+html.mast-js .m3[data-mast="home"]:not(.show-mark) .mast .lockup-art{opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
+.m3 .mast nav{display:flex;align-items:center;gap:20px;flex-wrap:nowrap;margin:0 0 0 auto}
+.m3 .mast nav a{font:500 14px/1 var(--sans);color:var(--secondary);text-decoration:none;white-space:nowrap;margin:0;padding:0}
+.m3 .mast nav a:hover,.m3 .mast nav a[aria-current="page"]{color:var(--ink)}
+.m3 .nav-sep{flex:none;width:1px;height:14px;background:rgba(242,239,232,.24)}
+.m3 .mast-open{display:inline-block;flex:none;white-space:nowrap;font-size:14px;padding:10px 16px;margin-left:4px}
+@media (max-width:1099px){
+  .m3 .mast,.m3 .mast nav{gap:15px}
+  .m3 .mast nav a,.m3 .mast .mast-open{font-size:13px}
+  .m3 .mast .mast-open{padding:9px 14px}
+  .m3 .mast .lockup-art .lockup-svg{height:24px}
+}
+/* Where the five section links no longer fit beside the lockup, they go; Why Orris and the button stay. */
+@media (max-width:819px){.m3 .nav-sec,.m3 .nav-sep{display:none}}
+@media (max-width:599px){
+  html{scroll-padding-top:60px}
+  .m3 .mast{padding:10px 0}
+  .m3 .mast .mast-open{display:none}
+  /* on phones the ring runs up into the top corner, under Why Orris: the masthead keeps its ground throughout */
+  html.mast-js .mast-shell.m3:not(.is-stuck){background-color:var(--tone,#1D1B25);box-shadow:0 1px 0 rgba(242,239,232,.08)}
+}
+@media (prefers-reduced-motion:reduce){.mast-shell.m3,.m3 .mast .lockup-art{transition:none!important}}
+
+/* Glass (owner 2026-12-13: "some iOS style glass effects up there for polish"). Once the masthead is over
+   content it becomes a bar of Apple's kind: the page base as a translucent tint, the content behind blurred
+   and lifted in saturation, a faint top light and a soft lower edge. Never on the clear first screen.
+   The solid ground above stays the fallback: no backdrop-filter support, or Reduce Transparency.
+   The tint is heavy enough (80%) that the nav keeps its contrast over the brightest content that passes under
+   it (TV clips, the amber ring, white app screens), and the nav brightens a step on the glass. */
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  @media (prefers-reduced-transparency:no-preference){
+    html.mast-js .mast-shell.m3.is-stuck{
+      background-color:color-mix(in srgb,var(--tone,#1D1B25) 80%,transparent);
+      -webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 1px 0 rgba(0,0,0,.28),0 10px 24px -14px rgba(0,0,0,.55)}
+    html.mast-js .mast-shell.m3.is-stuck .mast nav a{color:rgba(242,239,232,.84)}
+    html.mast-js .mast-shell.m3.is-stuck .mast nav a:hover,html.mast-js .mast-shell.m3.is-stuck .mast nav a[aria-current="page"]{color:var(--ink)}
+    html.mast-js .mast-shell.m3.is-stuck .nav-sep{background:rgba(242,239,232,.3)}
+    @media (max-width:599px){
+      html.mast-js .mast-shell.m3:not(.is-stuck){
+        background-color:color-mix(in srgb,var(--tone,#1D1B25) 80%,transparent);
+        -webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 1px 0 rgba(0,0,0,.28)}
+    }
+  }
+}

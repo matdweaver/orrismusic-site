@@ -5,10 +5,6 @@
 .v3 main>.wrap:first-of-type{display:block}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* ---- masthead: four links and the waitlist button; the large lockup below is the brand moment ---- */
-.v3 .mast nav{margin-left:auto;margin-right:6px}
-.v3 .mast-open{display:inline-block;font-size:14px;padding:10px 16px}
-@media (max-width:599px){.v3 .mast-open{display:none}}
 
 /* ---- #top ---- */
 .v3 .brand-open .plat{margin-top:34px;text-align:center}
@@ -235,16 +231,11 @@ body{background:#1D1B25}
 .js .tvm-stage,.tvm-clip video,.tv-listen video,.ask-film video{background:#141519}
 .tv-shot img,.tvm-clip video,.js .tvm-stage{box-shadow:0 0 0 1px rgba(255,255,255,.1)}
 
-/* masthead: one plain link to Why Orris, styled like the nav, visible on phones too */
-.mast-why{font:500 14px/1 var(--sans);color:var(--secondary);text-decoration:none}
-.mast-why:hover{color:var(--ink)}
-@media (min-width:600px){.v3 .mast nav{margin-right:0}.mast-why{margin:0 8px 0 18px}}
-@media (max-width:599px){.mast-why{margin-left:auto;padding:12px 0}}
 
 /* The ring hero: Why Orris's ring and groove field, mirrored off the right edge (Why Orris keeps the left),
    drifting one turn in three minutes; still under reduced motion. The wordmark stands alone: the ring is the mark. */
 .ch-open{position:relative;overflow:clip}
-.ch-open .mast,.hr,.ch-open .b2-film{position:relative;z-index:1}
+.hr,.ch-open .b2-film{position:relative;z-index:1}
 .hr-stage{position:absolute;inset:0 0 auto 0;height:min(100vh,1000px);overflow:hidden;pointer-events:none;z-index:0;
   --d:min(112vh,70vw);--cx:calc(100% - var(--d)*.04);--cy:calc(50% + 20px)}
 .hr-disc{position:absolute;width:var(--d);height:var(--d);left:calc(var(--cx) - var(--d)/2);top:calc(var(--cy) - var(--d)/2)}
@@ -302,18 +293,11 @@ body{background:#1D1B25}
   .v3-wait{margin-top:96px}
 }
 
-/* Middle range masthead: the five section links, Why Orris and the button on one line, never wrapped;
-   under 720 the section links go, as on phones. The ring drops below the masthead so no link sits on it. */
+/* Middle range: the ring drops below the masthead (the masthead itself lives in mast.css). */
 @media (min-width:600px) and (max-width:899px){
-  .v3 .mast{flex-wrap:nowrap;gap:12px}
-  .v3 .mast nav{gap:14px;flex-wrap:nowrap}
-  .v3 .mast nav a,.mast-why{font-size:13px;white-space:nowrap}
-  .mast-why{margin:0 6px 0 10px}
-  .v3 .mast-open{white-space:nowrap;padding:9px 14px;font-size:13px}
   .hr-stage{top:72px}
   .hr{padding-top:calc(min(122vw,80vh)*.42 + 40px)}
 }
-@media (min-width:600px) and (max-width:719px){.v3 .mast nav{display:none}.mast-why{margin-left:auto}}
 
 /* Round 5 approved (owner 2026-12-13: "why orris also had radials"). Why Orris lets its groove field run the
    whole page height, fading out through its own radial mask; home clipped it at the first screen. Same here:
@@ -323,7 +307,7 @@ html.v3,html.v3 body{overflow-x:clip}
 html.v3 body{position:relative}
 .ch-open{position:static;overflow:visible}
 .ch{position:relative}
-.ch>.wrap,.ch-open .mast,.hr,.ch-open .b2-film{position:relative;z-index:1}
+.ch>.wrap,.hr,.ch-open .b2-film{position:relative;z-index:1}
 .ch.ch-open,.ch-open>.wrap{position:static}   /* so the stage measures against the page, not the column */
 .hr-stage{inset:0;height:auto;--cy:calc(min(100vh,1000px)/2 + 20px)}
 @media (max-width:899px),(orientation:portrait) and (max-width:1100px){.hr-stage{height:auto;--cy:calc(var(--d)*.16)}}
@@ -336,3 +320,10 @@ html.v3 body{position:relative}
   .hr-stage{--d:min(92vw,80vh);--cy:calc(72px + var(--d)*.366)}
   .hr{padding-top:calc(min(92vw,80vh)*.677 - 28px)}
 }
+
+/* Hero lockup restored (owner 2026-12-13: "we shouldn't have dropped orris's logo from the lockup"): the
+   brand lockup as the classic hero has it, mark and wordmark, left-aligned; the big ring stays the backdrop. */
+.hr-lockup{display:flex;margin-bottom:28px}
+.hr-lockup .b2-svg{height:68px}
+@media (max-width:899px),(orientation:portrait) and (max-width:1100px){.hr-lockup{margin-bottom:22px}.hr-lockup .b2-svg{height:50px}}
+@media (max-width:599px){.hr-lockup .b2-svg{height:46px}}
