@@ -665,3 +665,7 @@ html.v3{overflow-x:hidden}
 }
 /* phones: with the founding offer leading, its headline (and so the $49) shows again */
 @media (max-width:599px){.pr-offer h3{display:block;margin:0;font-size:21px}.pr-offer p:not(.label){color:var(--reading)}}
+/* Orris Collector is sold on collection size (marketing, approved 2026-12-13): on phones its "For…" line is hidden,
+   so the size shows as its first feature line there; wider screens show it in the description instead. */
+.pr-size{display:none}
+@media (max-width:599px){.pr-list li.pr-size{display:block;color:var(--ink)}}
