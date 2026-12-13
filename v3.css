@@ -327,3 +327,15 @@ html.v3 body{position:relative}
 .hr-lockup .b2-svg{height:68px}
 @media (max-width:899px),(orientation:portrait) and (max-width:1100px){.hr-lockup{margin-bottom:22px}.hr-lockup .b2-svg{height:50px}}
 @media (max-width:599px){.hr-lockup .b2-svg{height:46px}}
+
+/* The ring's break in view (owner 2026-12-13: "the starting position of the exploded logo shows broken piece
+   of the logo at startup on all resolutions"). The art's gap sits at about 296° (1 o'clock), which on home's
+   ring, centred on the right edge, is always off-screen; a full turn also carried it away for most of every
+   three minutes. So the ring starts turned so its gap faces into the page (about 8 o'clock on wide screens,
+   about 7 o'clock where it is cropped into the top corner), and the drift becomes a slow sway of ±22°, which
+   keeps the gap in view. Still under reduced motion, at the starting angle. */
+.hr-disc .ring{--r0:-96deg;transform:rotate(var(--r0));animation:ring-sway 180s ease-in-out infinite}
+@media (max-width:599px){.hr-disc .ring{--r0:-156deg}}
+@keyframes ring-sway{0%,100%{transform:rotate(var(--r0))}25%{transform:rotate(calc(var(--r0) + 22deg))}75%{transform:rotate(calc(var(--r0) - 22deg))}}
+@media (prefers-reduced-motion:reduce){.hr-disc .ring{animation:none}}
+@media (max-width:599px){.hr-disc .ring{animation:none}}   /* phones: still, as approved in round 5 */
