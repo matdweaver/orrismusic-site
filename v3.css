@@ -388,3 +388,9 @@ html.v3{overflow-x:hidden}
 .hr-stage{contain:paint}
 /* the closed Duo and other narrow phones: the placeholder showed "you@example.cor"; a tighter button gives it room */
 @media (max-width:359px){.wl-row{padding-left:14px;gap:4px}.wl .open{padding:12px 12px;font-size:13.5px}.wl input[type=email]{font-size:16px}}
+
+/* Side A into Side B (owner 2026-12-13: "Why such a big gap?"): the two chapters share one ground, so 280 px of
+   padding between them read as empty page rather than a pause. About half, at every width. */
+.ch-a{padding-bottom:56px}
+.ch-b{padding-top:88px}
+@media (max-width:599px){.ch-a{padding-bottom:40px}.ch-b{padding-top:64px}}
