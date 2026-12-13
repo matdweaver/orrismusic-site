@@ -394,3 +394,99 @@ html.v3{overflow-x:hidden}
 .ch-a{padding-bottom:56px}
 .ch-b{padding-top:88px}
 @media (max-width:599px){.ch-a{padding-bottom:40px}.ch-b{padding-top:64px}}
+
+/* Pricing (orris-designer comp, owner-approved 2026-12-13; reader-check fixes applied). Layered over the live system
+   (site, analog-pass, visual, brand2, v3, mast); no tokens change. It opens the close chapter, before
+   Questions, on the close's own ground. Register: the site's hairline-topped columns (the Apple TV names,
+   the FAQ), serif numerals, small-caps labels. One raised surface, the founding offer, and the only
+   copper outside the marks is its label. No checkmarks, no buy buttons: the one action is the waitlist. */
+
+.v3-price .lead{margin-top:16px;max-width:36em;text-wrap:balance}
+/* plain text, not a bullet: alone it read as a list that lost its items (reader check) */
+.pr-pre{margin-top:14px;font:500 15px/1.45 var(--sans);color:var(--reading)}
+
+/* the founding offer: the one raised card on the page */
+.pr-offer{margin-top:44px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:40px;align-items:center;
+  padding:34px 40px;border-radius:18px;background:var(--raised,#202124);box-shadow:var(--e2)}
+.pr-offer .label{margin:0 0 10px;font:650 var(--label-size)/1.2 var(--sans);letter-spacing:var(--label-track);text-transform:uppercase;color:var(--copper,#E5A363)}
+.pr-num{font:400 96px/.9 var(--serif);letter-spacing:-.03em;color:var(--ink);font-variant-numeric:lining-nums}
+.pr-num small{display:block;margin-top:12px;font:600 var(--label-size)/1.2 var(--sans);letter-spacing:var(--label-track);text-transform:uppercase;color:var(--tertiary)}
+.pr-offer h3{font:500 26px/1.2 var(--serif);letter-spacing:-.012em;color:var(--ink);text-wrap:balance}
+.pr-offer p{margin-top:8px;font:400 17px/1.5 var(--serif);color:var(--reading);max-width:32em}
+.pr-cta{text-align:center}
+.pr-cta .open{display:inline-block;white-space:nowrap}
+.pr-cta small{display:block;margin-top:12px;font:400 13px/1.4 var(--sans);color:var(--tertiary);max-width:15em}
+
+/* the three plans: columns under a hairline, the default plan's line drawn in ink */
+.pr-plans{margin-top:64px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;list-style:none;padding:0}
+.pr-plan{position:relative;padding-top:22px;min-width:0}
+.pr-plan::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:#3A3B40}
+.pr-plan.is-default::before{height:2px;background:var(--ink)}
+.pr-name{font:500 24px/1.2 var(--serif);letter-spacing:-.012em;color:var(--ink)}
+.pr-for{margin-top:4px;font:400 16px/1.45 var(--serif);color:var(--secondary)}
+.pr-price{margin-top:22px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pr-price b{font:400 48px/1 var(--serif);letter-spacing:-.025em;color:var(--ink);font-variant-numeric:lining-nums}
+.pr-price span{font:500 15px/1.2 var(--sans);color:var(--secondary)}
+.pr-year{margin-top:10px;min-height:1.45em;font:500 15px/1.45 var(--sans);color:var(--ink)}
+.pr-year em{font-style:normal;color:var(--secondary)}
+.pr-list{margin:22px 0 0;padding:0;list-style:none;border-top:var(--hair) solid var(--rule)}
+.pr-list li{padding:13px 0;border-bottom:var(--hair) solid var(--rule);font:400 17px/1.4 var(--serif);color:var(--reading)}
+.pr-list sup{font:600 12px/0 var(--sans);color:var(--tertiary);margin-left:1px}
+
+.pr-foot{margin-top:28px;max-width:46em}
+.pr-foot p{font:400 13px/1.55 var(--sans);color:var(--tertiary)}
+.pr-foot p+p{margin-top:6px}
+
+/* Pricing sits before Questions in the close; Questions keeps its own heading */
+.ch-close .v3-questions{margin-top:120px}
+
+/* middle range (600–899): the offer stacks its action under the words; plans stay three across */
+@media (min-width:600px) and (max-width:899px){
+  .pr-offer{grid-template-columns:auto minmax(0,1fr);gap:20px 32px;padding:30px 32px}
+  .pr-cta{grid-column:1/-1;display:flex;align-items:center;gap:16px;text-align:left;padding-top:18px;border-top:var(--hair) solid #34353A}
+  .pr-cta small{margin-top:0;max-width:none}
+  .pr-num{font-size:76px}
+  .pr-plans{gap:28px;margin-top:52px}
+  .pr-price b{font-size:40px}
+  .pr-list li{font-size:16px}
+  .ch-close .v3-questions{margin-top:100px}
+}
+/* phones: everything in one column; each plan becomes a row-led block */
+@media (max-width:599px){
+  .v3-price .lead{font-size:18px}
+  .pr-pre{font-size:14px}
+  .pr-offer{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:32px;padding:26px 22px 24px;border-radius:16px}
+  .pr-offer>div:nth-child(2){display:contents}          /* label, then the numeral, then the words */
+  .pr-offer .label{order:-1;margin:0 0 -6px}
+  .pr-num{font-size:68px}
+  .pr-num small{display:none}                            /* the heading says "first year" right below */
+  .pr-offer h3{margin-top:-2px}
+  .pr-offer p:not(.label){margin-top:-8px}
+  .pr-year:empty{display:none}
+  .pr-offer h3{font-size:22px}
+  .pr-offer p{font-size:16px}
+  .pr-cta{text-align:left;margin-top:4px}
+  .pr-cta .open{display:block;text-align:center}
+  .pr-cta small{max-width:none;text-align:center}
+  .pr-plans{grid-template-columns:minmax(0,1fr);gap:40px;margin-top:48px}
+  .pr-price{margin-top:16px}
+  .pr-price b{font-size:40px}
+  .pr-list{margin-top:16px}
+  .pr-list li{font-size:16px;padding:12px 0}
+  .ch-close .v3-questions{margin-top:88px}
+}
+
+/* Masthead: a sixth section link ("Pricing") no longer fits beside the lockup in the 820–899 range
+   (the waitlist button ran 3 px off an 820 px screen). Proposed change to mast.css: section links drop
+   under 900 px instead of 820, the same edge where the page itself changes layout. */
+@media (max-width:899px){.m3 .nav-sec,.m3 .nav-sep{display:none}}
+
+/* Three across (600 px and up): the plans share rows, so a name, price or list that wraps in one column
+   moves the same row in the others and the prices and lists stay level. Subgrid: Safari 16+, Chrome 117+;
+   without it each column simply stacks on its own. */
+@media (min-width:600px){
+  .pr-plans{grid-template-rows:repeat(5,auto);row-gap:0}
+  .pr-plan{display:grid;grid-row:span 5;grid-template-rows:subgrid;align-content:start}
+  .pr-price{align-self:end}
+}
+@media (min-width:600px) and (max-width:899px){.pr-year em{display:block}}
