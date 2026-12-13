@@ -23,7 +23,7 @@ html.mast-js .m3[data-mast="home"]:not(.show-mark) .mast .lockup-art{opacity:0;v
   .m3 .mast .lockup-art .lockup-svg{height:24px}
 }
 /* Where the five section links no longer fit beside the lockup, they go; Why Orris and the button stay. */
-@media (max-width:819px){.m3 .nav-sec,.m3 .nav-sep{display:none}}
+@media (max-width:899px){.m3 .nav-sec,.m3 .nav-sep{display:none}}  /* 899: six section links since Pricing (2026-12-13) */
 @media (max-width:599px){
   html{scroll-padding-top:60px}
   .m3 .mast{padding:10px 0}
