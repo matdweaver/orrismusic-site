@@ -334,8 +334,9 @@ html.v3 body{position:relative}
    three minutes. So the ring starts turned so its gap faces into the page (about 8 o'clock on wide screens,
    about 7 o'clock where it is cropped into the top corner), and the drift becomes a slow sway of ±22°, which
    keeps the gap in view. Still under reduced motion, at the starting angle. */
-.hr-disc .ring{--r0:-96deg;transform:rotate(var(--r0));animation:ring-sway 180s ease-in-out infinite}
+.hr-disc .ring{--r0:-96deg;transform:rotate(var(--r0));animation:ring-sway 48s ease-in-out infinite}
 @media (max-width:599px){.hr-disc .ring{--r0:-156deg}}
 @keyframes ring-sway{0%,100%{transform:rotate(var(--r0))}25%{transform:rotate(calc(var(--r0) + 22deg))}75%{transform:rotate(calc(var(--r0) - 22deg))}}
+/* 48 s a cycle (owner 2026-12-13: "rotates too slowly"; was 180 s): about 3.7° a second at its fastest, slow enough to stay calm behind the hero. */
 @media (prefers-reduced-motion:reduce){.hr-disc .ring{animation:none}}
 @media (max-width:599px){.hr-disc .ring{animation:none}}   /* phones: still, as approved in round 5 */
