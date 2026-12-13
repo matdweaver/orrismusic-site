@@ -628,3 +628,40 @@ html.v3{overflow-x:hidden}
 .pr-refer-row{margin-top:40px;padding-top:20px;border-top:var(--hair) solid var(--rule)}
 .pr-refer-row .pr-refer{margin:0;padding:0;border:0}
 @media (max-width:599px){.pr-refer-row{margin-top:20px;padding-top:14px}}
+
+/* Commercial restructure (owner 2026-12-13): the founding offer leads, the Orris plan carries the emphasis (the
+   framed warm field moves to it), Orris Collector is a plain column defined as "everything in Orris" with more Asks,
+   Asks are fixed counts with one visible line about collection size. Supersedes the is-collector styling. */
+.v3-price .pr-offer{margin-top:40px}
+.pr-offer+.pr-bill{margin-top:56px}
+.pr-plan.is-featured{--pc-x:24px;--pc-bottom:26px;isolation:isolate}
+.pr-plan.is-featured::before{display:none}
+.pr-plan.is-featured::after{content:"";position:absolute;z-index:-1;inset:0 calc(-1 * var(--pc-x)) calc(-1 * var(--pc-bottom));
+  border-radius:14px;border:1px solid rgba(229,163,99,.38);background:linear-gradient(170deg,#2A1C22 0%,#231A20 50%,#1E1A20 100%)}
+.pr-plan.is-featured .pr-for{font:650 var(--label-size)/1.45 var(--sans);letter-spacing:var(--label-track);text-transform:uppercase;color:var(--copper,#E5A363)}
+.pr-plan.is-featured .pr-price b{color:#F3E6D3}
+.pr-plan.is-featured .pr-price span,.pr-plan.is-featured .pr-year em{color:#BFB09E}
+.pr-plan.is-featured .pr-list,.pr-plan.is-featured .pr-list li{border-color:rgba(229,163,99,.16)}
+.pr-plan.is-featured .pr-list li{color:#E6DCCD}
+.pr-plan.is-featured .pr-list li:last-child{border-bottom:0}
+.pr-plan:nth-child(2)::before{height:1px;background:#3A3B40}
+.pr-short-li{display:none}
+.pr-basis{display:block;margin-top:52px;font:400 14px/1.5 var(--sans);color:var(--secondary)}
+.pr-basis+.pr-foot{margin-top:8px}
+@media (min-width:600px) and (max-width:899px){.pr-plan.is-featured{--pc-x:14px}}
+@media (max-width:599px){
+  .v3-price .pr-offer{margin-top:16px}
+  .pr-offer+.pr-bill{margin-top:22px}
+  .pr-plan.is-featured{--pc-x:0px;--pc-bottom:0px;margin:0 0 6px;padding:14px 16px}
+  .pr-plan.is-featured .pr-for{display:block;grid-column:1/-1;grid-row:1;margin:0 0 4px}
+  .pr-plan.is-featured .pr-name,.pr-plan.is-featured .pr-price{grid-row:2}
+  .pr-plan.is-featured .pr-year{grid-row:3}
+  .pr-plan.is-featured .pr-list{grid-row:4}
+  .pr-plan.is-featured+.pr-plan::before{display:none}
+  .pr-short-li{display:block}
+  .pr-basis{display:block;margin:12px 0 0;font-size:12.5px;color:var(--tertiary)}
+  .pr-foot{display:block;margin-top:6px}
+  .v3-price .pr-offer .label{order:-1}
+}
+/* phones: with the founding offer leading, its headline (and so the $49) shows again */
+@media (max-width:599px){.pr-offer h3{display:block;margin:0;font-size:21px}.pr-offer p:not(.label){color:var(--reading)}}
