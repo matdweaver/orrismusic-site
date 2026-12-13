@@ -152,3 +152,21 @@
     still.addEventListener('change', () => run(seen));
   });
 })();
+
+// Warm the loops (owner 2026-12-13: "caching the animated pieces … so on one load without scrolling there's
+// no delay. Especially the tv pieces"). Every loop is preload="none", so a clip used to start fetching only
+// when it was scrolled to and asked to play. Once the page has loaded and gone idle, fetch them all (about
+// 1.8 MB, the TV clips first) so each is ready by the time it comes into view. Not under reduced motion,
+// where only the posters show, nor when the visitor has asked to save data. The film keeps its own loader.
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (navigator.connection && navigator.connection.saveData) return;
+  const loops = [...document.querySelectorAll('[data-tvm] video, video[data-inview], .ask-film video')];
+  const warm = () => loops.forEach((v, i) => setTimeout(() => {
+    if (v.readyState > 0 || v.preload === 'auto') return;
+    v.preload = 'auto';
+    v.load();
+  }, i * 250));
+  const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(warm, { timeout: 2000 }) : setTimeout(warm, 600));
+  if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
+})();
