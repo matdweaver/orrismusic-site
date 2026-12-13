@@ -220,3 +220,9 @@
     g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
   });
 })();
+
+// Pricing's footnotes start folded on a phone held upright (owner 2026-12-13); open everywhere else and without script.
+(function () {
+  var d = document.querySelector('details.pr-foot');
+  if (d && matchMedia('(max-width:599px)').matches) d.open = false;
+})();
