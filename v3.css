@@ -567,3 +567,33 @@ html.v3{overflow-x:hidden}
 .pr-refer{margin-top:40px;padding-top:20px;border-top:var(--hair) solid var(--rule);max-width:46em;font:400 17px/1.5 var(--serif);color:var(--reading)}
 .pr-refer b{font-weight:600;color:var(--ink)}
 @media (max-width:599px){.pr-refer{margin-top:20px;padding-top:14px;font-size:15px}}
+
+/* Orris Collector, middle ground (owner 2026-12-13: "Not fancy enough" on a plain panel; on the bolder pass,
+   "middle ground", since it may outshine the Orris plan, "and the spacing is off"). From orris-designer's second
+   pass: a warm dark field inside a fine copper line, drawn as an ::after layer so the three plans' rows stay level.
+   Its top meets the other plans' top lines rather than rising above them, the price keeps the shared size, and its
+   "For…" line stays in place as a copper small-caps label. Orris keeps the lead: first, its ink line, the lead
+   sentence and the founding offer. */
+.pr-plan.is-collector{--pc-x:24px;--pc-bottom:26px;isolation:isolate}
+.pr-plan.is-collector::before{display:none}
+.pr-plan.is-collector::after{content:"";position:absolute;z-index:-1;inset:0 calc(-1 * var(--pc-x)) calc(-1 * var(--pc-bottom));
+  border-radius:14px;border:1px solid rgba(229,163,99,.38);background:linear-gradient(170deg,#2A1C22 0%,#231A20 50%,#1E1A20 100%)}
+.pr-plan.is-collector .pr-for{font:650 var(--label-size)/1.45 var(--sans);letter-spacing:var(--label-track);text-transform:uppercase;color:var(--copper,#E5A363)}
+.pr-plan.is-collector .pr-price b{color:#F3E6D3}
+.pr-plan.is-collector .pr-price span,.pr-plan.is-collector .pr-year em{color:#BFB09E}
+.pr-plan.is-collector .pr-list,.pr-plan.is-collector .pr-list li{border-color:rgba(229,163,99,.16)}
+.pr-plan.is-collector .pr-list li{color:#E6DCCD}
+.pr-plan.is-collector .pr-list li:last-child{border-bottom:0}
+@media (min-width:600px){.pr-plans+.pr-foot{margin-top:52px}}
+@media (min-width:600px) and (max-width:899px){.pr-plan.is-collector{--pc-x:14px}}
+/* phones: the framed row sits inside the page margin's rhythm, label on its own line above the name */
+@media (max-width:599px){
+  .pr-plan.is-collector{--pc-x:14px;--pc-bottom:0px;margin:8px 0;padding:14px 0 14px}
+  .pr-plan.is-collector .pr-for{display:block;grid-column:1/-1;grid-row:1;margin:0 0 4px}
+  .pr-plan.is-collector .pr-name,.pr-plan.is-collector .pr-price{grid-row:2}
+  .pr-plan.is-collector .pr-year{grid-row:3}
+  .pr-plan.is-collector .pr-list{grid-row:4}
+  .pr-plan.is-collector+.pr-plan::before{display:none}
+}
+/* phones: the framed row shares the founding offer card's edges, its words inset like the card's */
+@media (max-width:599px){.pr-plan.is-collector{--pc-x:0px;padding:14px 16px;margin:6px 0}}
