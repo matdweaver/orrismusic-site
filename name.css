@@ -31,3 +31,34 @@ html.ringB .disc .ring{--r0:34deg;transform:rotate(var(--r0));animation:ring-swa
 @media (max-width:599px){html.ringB .disc .ring{--r0:-156deg}}
 @keyframes ring-sway{0%,100%{transform:rotate(var(--r0))}25%{transform:rotate(calc(var(--r0) + 22deg))}75%{transform:rotate(calc(var(--r0) - 22deg))}}
 @media (prefers-reduced-motion:reduce){html.ringB .disc .ring{animation:none}}
+
+/* ---- Why Orris, the owner's text (2026-12-13). His words, verbatim; the layout carries them.
+   "Reduce the main paragraph's type size by around 10%. Bring the text column in slightly to increase the
+   negative space. Let the oversized emblem emerge slowly on arrival, independently of the text." ---- */
+html.ringB{--gap:clamp(72px,9vw,200px)}
+html.ringB .nameB .name-text{max-width:clamp(27rem,35vw,56rem)}
+html.ringB .nameB .name-iris{font-size:clamp(24.3px,1.8vw,41.4px)}                /* 90% of clamp(27px,2vw,46px) */
+
+/* "Give the philosophical connection its own typographic moment": two lines, set apart by space alone, the
+   first at display size in a lighter weight, the second quieter, italic, closing the thought. */
+html.ringB .name-moment{margin:clamp(48px,4.4vw,96px) 0 0}
+html.ringB .name-moment p{margin:0;text-wrap:balance}
+html.ringB .name-moment .m-1{font:400 clamp(30px,2.5vw,56px)/1.22 var(--serif);letter-spacing:-.012em;color:var(--ink);max-width:16em}
+html.ringB .name-moment .m-2{margin-top:clamp(18px,1.4vw,30px);font:italic 400 clamp(21px,1.6vw,34px)/1.35 var(--serif);color:var(--secondary)}
+/* then the product, in the smaller supporting type, after the moment */
+html.ringB .nameB .name-moment+.name-app{margin-top:clamp(48px,4.4vw,96px)}
+
+@media (max-width:899px),(orientation:portrait) and (max-width:1100px){
+  html.ringB .nameB .name-text{max-width:31rem}
+  html.ringB .nameB .name-iris{font-size:clamp(22.5px,3.96vw,30.6px)}             /* 90% of clamp(25px,4.4vw,34px) */
+  html.ringB .name-moment .m-1{font-size:clamp(27px,5vw,38px)}
+  html.ringB .name-moment .m-2{font-size:clamp(19px,3.4vw,25px)}
+}
+
+/* The emblem emerges on arrival: the ring and its groove field fade up and settle over about two seconds,
+   after first paint; the text is there from the start and does not move. Reduced motion: simply present. */
+@keyframes emblem-emerge{from{opacity:0;transform:scale(.965)}to{opacity:1;transform:none}}
+html.ringB .disc{transform-origin:50% 50%;animation:emblem-emerge 2.2s cubic-bezier(.22,.61,.36,1) .3s both}
+@media (prefers-reduced-motion:reduce){html.ringB .disc{animation:none}}
+/* the page now runs past one screen: give the heading room under the masthead rather than centring */
+@media (min-width:900px) and (orientation:landscape),(min-width:1101px){html.ringB main.nameB{padding-top:clamp(56px,9vh,140px);padding-bottom:clamp(96px,12vh,180px);align-items:flex-start}}

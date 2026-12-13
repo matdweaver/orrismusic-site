@@ -341,10 +341,15 @@ html.v3 body{position:relative}
 @media (prefers-reduced-motion:reduce){.hr-disc .ring{animation:none}}
 @media (max-width:599px){.hr-disc .ring{animation:none}}   /* phones: still, as approved in round 5 */
 
-/* Duo and iPad in portrait (owner 2026-12-13, Duo portrait screenshot: the ring filled the top half and pushed
-   the hero below it). In tall mid-width screens the ring tucks into the top-right corner, smaller, and the
-   lockup starts beside it, so the hero reads on the first screen. */
+/* Duo and iPad in portrait (owner 2026-12-13: "I don't think those Mocks match expectation for the portrait
+   duo/ipad"). The desktop composition, turned upright: the big ring stands off the right edge, vertically
+   centred, its break facing into the page at about 10 o'clock; the hero is a narrower column beside it,
+   centred on the first screen with the form. Options 2-4 are in comps/portrait-options.png. */
 @media (min-width:600px) and (max-width:1100px) and (orientation:portrait){
-  .hr-stage{--d:74vw;--cx:calc(100% - var(--d)*.02);--cy:calc(40px + var(--d)*.18)}
-  .hr{padding-top:calc(74vw*.58);min-height:0}
+  .hr-stage{--d:min(120vh,140vw);--cx:calc(100% + var(--d)*.1);--cy:52vh}
+  .hr{display:flex;align-items:center;min-height:calc(100vh - 64px);padding:0 0 40px}
+  .hr-text{max-width:min(340px,48vw)}
+  .hr .wl{max-width:100%}
+  .hr .b2-h{font-size:46px}
+  .hr-disc .ring{--r0:-81deg}
 }
