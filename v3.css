@@ -378,3 +378,13 @@ html.v3 body{position:relative}
 .tvm-chev:hover{opacity:1;background:rgba(20,21,25,.6)}
 .tvm-chev:focus-visible{opacity:1;outline:2px solid #F4F1EC;outline-offset:3px}
 @media (min-width:900px){.tvm-chev{width:52px;height:52px;margin-top:-26px}.tvm-prev{left:22px}.tvm-next{right:22px}}
+
+/* The zoom snap on the closed Duo (owner, 2026-12-13): iPhone Safari let the page pan sideways past the ring's
+   oversized groove field and then snapped it back, though every engine here measures no overflow. Root
+   `overflow-x:hidden` is the value iOS always propagates to the viewport (`clip` on the root it may not), and
+   the ring's stage contains its own paint so nothing it draws can widen the page. Body stays `clip`, which
+   is not a scroll container, so nothing sticky changes. */
+html.v3{overflow-x:hidden}
+.hr-stage{contain:paint}
+/* the closed Duo and other narrow phones: the placeholder showed "you@example.cor"; a tighter button gives it room */
+@media (max-width:359px){.wl-row{padding-left:14px;gap:4px}.wl .open{padding:12px 12px;font-size:13.5px}.wl input[type=email]{font-size:16px}}

@@ -70,3 +70,12 @@ html.mast-js .m3[data-mast="home"]:not(.show-mark) .mast .lockup-art{opacity:0;v
   html.mast-js .mast-shell.m3:not(.is-stuck){background-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
   html.mast-js .mast-shell.m3:not(.is-stuck) .mast a{text-shadow:0 1px 10px rgba(0,0,0,.55)}
 }
+
+/* Phones (owner, 2026-12-13: "why orris is in the ring which looks odd"): over the first screen the one link
+   left in the masthead sits on the ring's copper, so it carries its own small glass pill there; once the bar
+   is stuck and glassed it goes back to plain text. */
+@media (max-width:599px){
+  html.mast-js .mast-shell.m3:not(.is-stuck) .mast-why{padding:7px 13px;margin-right:-4px;border-radius:999px;text-shadow:none;
+    background:rgba(20,21,27,.55);-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+}
