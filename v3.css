@@ -353,3 +353,17 @@ html.v3 body{position:relative}
   .hr .b2-h{font-size:46px}
   .hr-disc .ring{--r0:-81deg}
 }
+
+/* Apple TV pictures take turns (user testing 2026-12-13: no one found the second picture). Every name has
+   the same thin track above it, so they read as a set of tabs rather than a heading's underline; the playing
+   one's track fills left to right with the clip, and the pictures cross-fade. When the visitor has chosen
+   one (or under reduced motion) the chosen track is simply full. */
+.tvm-pick button,.tvm-pick [aria-selected=true]{position:relative;border-top:0;padding-top:16px}
+.tvm-pick button::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;border-radius:1px;background:#3A3B40}
+.tvm-bar{position:absolute;left:0;right:0;top:0;height:2px;border-radius:1px;background:#F4F1EC;
+  transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.tvm-pick [aria-selected=false] .tvm-bar{--p:0!important}
+.tvm-pick button{cursor:pointer}
+.js .tvm-clip{opacity:0;transition:opacity .7s ease,visibility 0s .7s}
+.js .tvm-clip.on{opacity:1;transition:opacity .7s ease}
+@media (prefers-reduced-motion:reduce){.js .tvm-clip,.js .tvm-clip.on{transition:none}.tvm-pick [aria-selected=true] .tvm-bar{--p:1!important}}

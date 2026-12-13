@@ -3,49 +3,75 @@
 (() => {
   const still = matchMedia('(prefers-reduced-motion: reduce)');
 
-  // ---- Apple TV: one large clip, the three names choose it. Plays only while on screen, never under
-  // reduced motion (the poster frame stays), and loads nothing until it first plays (preload="none").
+  // ---- Apple TV: one large clip, the names choose it. User testing (2026-12-13): no one found the second
+  // picture, because the line over the active name read as an underline, not as tabs. So the pictures now
+  // take turns: each clip plays once, its name's line fills left to right as it plays, then it cross-fades to
+  // the next, round and round. Choosing a name (click or arrow keys) stops the turns there and that clip
+  // loops, which is also the way to hold one still in view. Plays only while on screen, never under reduced
+  // motion (the poster frame stays, the names stay tabs, nothing advances), and loads nothing until it first
+  // plays or the warm-up below fetches it.
   document.querySelectorAll('[data-tvm]').forEach((tvm) => {
     const tabs = [...tvm.querySelectorAll('[role=tab]')];
     const clip = (tab) => document.getElementById(tab.getAttribute('aria-controls'));
+    const video = (tab) => clip(tab).querySelector('video');
+    const bar = (tab) => tab.querySelector('.tvm-bar');
     let active = tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0];
     let visible = false;
+    let turns = !still.matches;      // taking turns until the visitor chooses one
+    let frame = 0;
+    tvm.classList.add('tvm-turns');
+    const fill = (tab, p) => bar(tab).style.setProperty('--p', String(p));
+    const paint = () => {
+      const v = video(active);
+      if (turns && v.duration) fill(active, Math.min(1, v.currentTime / v.duration));
+      frame = !v.paused && turns ? requestAnimationFrame(paint) : 0;
+    };
+    const setLoop = () => tabs.forEach((t) => { video(t).loop = !turns; });
     const sync = () => {
+      tvm.classList.toggle('tvm-turns', turns);
       tabs.forEach((t) => {
-        const v = clip(t).querySelector('video');
+        const v = video(t);
         if (t === active && visible && !still.matches && !document.hidden) v.play().catch(() => {});
         else v.pause();
+        if (t !== active) fill(t, 0);
       });
+      if (!turns) fill(active, 1);
     };
     const choose = (tab, focus) => {
-      if (tab === active) return;
+      if (tab === active) { sync(); return; }
       tabs.forEach((t) => {
         const on = t === tab;
         t.setAttribute('aria-selected', String(on));
         t.tabIndex = on ? 0 : -1;
         clip(t).classList.toggle('on', on);
       });
-      clip(active).querySelector('video').pause();
+      video(active).pause();
       active = tab;
-      const v = clip(tab).querySelector('video');
+      const v = video(tab);
       if (v.readyState > 0) v.currentTime = 0;
       if (focus) tab.focus();
       sync();
     };
+    const pick = (tab, focus) => { turns = false; setLoop(); choose(tab, focus); sync(); };
     tabs.forEach((t, i) => {
-      t.addEventListener('click', () => choose(t));
+      t.addEventListener('click', () => pick(t));
       t.addEventListener('keydown', (e) => {
         const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
         if (!step) return;
         e.preventDefault();
-        choose(tabs[(i + step + tabs.length) % tabs.length], true);
+        pick(tabs[(i + step + tabs.length) % tabs.length], true);
       });
+      const v = video(t);
+      v.addEventListener('play', () => { if (!frame) frame = requestAnimationFrame(paint); });
+      v.addEventListener('ended', () => { if (turns && t === active) choose(tabs[(i + 1) % tabs.length]); });
     });
+    setLoop();
     tvm.querySelectorAll('.tvm-clip').forEach((f) => f.setAttribute('role', 'tabpanel'));
     new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }, { threshold: 0.35 })
       .observe(tvm.querySelector('.tvm-stage'));
     document.addEventListener('visibilitychange', sync);
-    still.addEventListener('change', sync);
+    still.addEventListener('change', () => { if (still.matches) { turns = false; setLoop(); } sync(); });
+    sync();
   });
 
   // ---- Waitlist. The provider's URL is the one attribute on <html>; until it's set, submit opens a
