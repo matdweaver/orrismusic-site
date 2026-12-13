@@ -431,3 +431,7 @@ h1{font-size:56px}
 /* Hero: the issue as the app shows it, paged with the existing pager (once the captures exist). */
 .cover-pager .page.shot{min-height:0;display:block}
 .cover-pager .page.shot img{max-width:380px;margin:0 auto}
+
+/* The one-minute film (owner 2026-12-13: "nest the 60s on the site"). */
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0E0F11;border-radius:10px;box-shadow:var(--plate-shadow)}
+@media (max-width:600px){.film video{border-radius:6px}}
