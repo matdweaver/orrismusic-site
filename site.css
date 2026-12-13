@@ -390,3 +390,6 @@ h1{font-size:56px}
 .feature .caption{margin-top:10px}
 .feature .request{margin-bottom:12px}
 .soon a{color:inherit}
+.compare p{max-width:24em;padding:22px 0;border-top:var(--hair) solid var(--rule);border-bottom:var(--hair) solid var(--rule);font:500 24px/1.35 var(--serif);color:var(--ink)}
+.compare+.start.close{margin-top:72px}
+@media (min-width:900px){.compare p{font-size:30px}}
