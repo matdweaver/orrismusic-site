@@ -208,3 +208,15 @@
   const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(warm, { timeout: 2000 }) : setTimeout(warm, 600));
   if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
 })();
+
+// Pricing: the Monthly | Yearly switch (owner 2026-12-13). The page reads fine without it; it only appears with script.
+(function () {
+  var g = document.querySelector('.pr-bill'), s = document.getElementById('pricing');
+  if (!g || !s) return;
+  g.hidden = false;
+  g.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    s.classList.toggle('is-yearly', b.dataset.bill === 'y');
+    g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+  });
+})();

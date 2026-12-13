@@ -490,3 +490,19 @@ html.v3{overflow-x:hidden}
   .pr-price{align-self:end}
 }
 @media (min-width:600px) and (max-width:899px){.pr-year em{display:block}}
+
+/* Billing switch (owner 2026-12-13: "lead with the lowest paid tier per month… show annual rates as a savings
+   optional"): monthly by default; Yearly shows the per-month price billed yearly. Without script the switch stays
+   hidden and each plan shows its yearly price as a line under the monthly one. */
+.pr-bill{display:inline-flex;gap:2px;margin-top:36px;padding:4px;border-radius:999px;background:var(--raised,#202124);box-shadow:inset 0 0 0 1px #34353A}
+.pr-bill[hidden]{display:none}
+.pr-bill button{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--secondary);font:600 14px/1 var(--sans);padding:11px 16px;border-radius:999px;cursor:pointer}
+.pr-bill button[aria-pressed="true"]{background:var(--ink);color:#16171B}
+.pr-bill button:focus-visible{outline:2px solid var(--copper,#E5A363);outline-offset:2px}
+.pr-bill em{font-style:normal;font-weight:500;opacity:.75;margin-left:7px}
+.pr-bill+.pr-plans{margin-top:36px}
+.pr-y{display:none}
+.is-yearly .pr-y{display:inline}
+.is-yearly .pr-m{display:none}
+.v3-price .pr-offer{margin-top:64px}
+@media (max-width:599px){.pr-bill button{padding:10px 13px;font-size:13.5px}.pr-bill em{margin-left:5px}.v3-price .pr-offer{margin-top:48px}}
