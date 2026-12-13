@@ -1,12 +1,5 @@
 /* Analog review pass (designer, 2026-12-13). MOCK-UP: layered over an unchanged copy of site.css. */
 
-/* Review controls: not part of the site */
-.review{position:fixed;right:12px;bottom:12px;z-index:50;max-width:330px;padding:10px 12px;border-radius:8px;background:#B3261E;color:#fff;font:500 11px/1.35 var(--sans);box-shadow:0 6px 18px rgba(0,0,0,.25)}
-.review-k{font-weight:700;letter-spacing:.08em;margin-bottom:6px}
-.review-row{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:3px}
-.review-row span{width:100%;opacity:.8}
-.review a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:2px 8px}
-.review a.on{background:#fff;color:#B3261E}
 
 
 /* Masthead: the email button exists only in the sticky variant */
@@ -134,6 +127,3 @@
 /* Close: the same button as the hero, one way to be told */
 .soon-close .actions{margin-top:18px}
 .soon-close .open{color:var(--ground)}
-/* In the rendered comps the controls shrink to the MOCK-UP label */
-.shoot .review{display:block;top:10px;bottom:auto;padding:6px 10px}.shoot .review-row{display:none}.shoot .review-k{margin:0}
-.shoot.sticky .review{top:auto;bottom:10px}

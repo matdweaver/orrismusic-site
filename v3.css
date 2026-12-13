@@ -1,0 +1,125 @@
+/* orrismusic.com v3 (designer, 2026-12-13). Layered over the live system (site, analog-pass, visual, brand2);
+   no tokens change. New here: the page order of COPY.md, the inline waitlist, and the Apple TV clips. */
+
+/* visual.css made the first .wrap a flex column for an older order; v3 keeps document order */
+.v3 main>.wrap:first-of-type{display:block}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---- masthead: four links and the waitlist button; the large lockup below is the brand moment ---- */
+.v3 .mast nav{margin-left:auto;margin-right:6px}
+.v3 .mast-open{display:inline-block;font-size:14px;padding:10px 16px}
+@media (max-width:599px){.v3 .mast-open{display:none}}
+
+/* ---- #top ---- */
+.v3 .brand-open .plat{margin-top:34px;text-align:center}
+.v3 .b2-h{margin-top:14px;max-width:14em}
+.v3 .needs{margin-top:10px}
+.v3-film .b2-film{margin-top:56px}
+@media (max-width:599px){
+  .v3 .brand-open .plat{margin-top:24px}
+  .v3 .b2-h{max-width:11em}
+  .v3-film .b2-film{margin-top:40px}
+}
+
+/* ---- the waitlist form (hero and closing) ---- */
+.wl{max-width:470px;margin:32px auto 0}
+.wl-row{display:flex;align-items:center;gap:6px;padding:5px 5px 5px 22px;border-radius:999px;background:var(--raised);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 0 0 1px #34353A}
+.wl-row:focus-within{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 0 0 2px #F4F1EC}
+.wl input{flex:1;min-width:0;height:44px;background:none;border:0;outline:0;font:400 17px/1.2 var(--sans);color:var(--ink)}
+.wl input::placeholder{color:#7C7A75}
+.wl .open{flex:none;border:0;cursor:pointer;font-size:15px;padding:14px 20px}
+.wl .open:disabled{opacity:.6}
+.wl-msg{margin-top:12px;font:500 15px/1.4 var(--sans);color:var(--ink);text-align:center}
+.wl-msg:empty{display:none}
+.wl-error .wl-msg{color:#F2B8B5}
+.wl-error .wl-row{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 0 0 1px #F2B8B5}
+.wl-done .wl-row{display:none}
+.wl-done .wl-msg{margin-top:0;font:400 19px/1.4 var(--serif)}
+.wl-privacy{margin:12px auto 0;max-width:34em;font:400 13px/1.5 var(--sans);color:var(--tertiary);text-align:center;text-wrap:balance}
+.wl-privacy a{white-space:nowrap;color:var(--secondary)}
+@media (max-width:399px){.wl-row{padding-left:16px}.wl .open{padding:13px 15px;font-size:14px}}
+
+/* ---- #tv: the band, the listening screen, then one clip chosen by name ---- */
+.v3-tv .lead{max-width:30em}
+.v3-tv .tv-listen{max-width:960px;margin-top:32px}
+.v3-tv .tv-listen img{border-radius:10px}
+.v3-tv .tv-pick-lead{margin-top:64px}
+.tvm{max-width:960px;margin-top:24px}
+/* without the script: three stills with their captions */
+.tvm-stage{display:grid;gap:22px}
+.tvm-clip{margin:0}
+.tvm-clip video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#000;border-radius:8px;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.tvm-clip figcaption{margin-top:10px;font:400 15px/1.4 var(--serif);color:#C9C5BD}
+.tvm-clip figcaption b{display:block;font:500 18px/1.3 var(--serif);color:#F4F1EC;margin-bottom:2px}
+.tvm-pick{display:none}
+/* with it: one stage, the names under it */
+.js .tvm-stage{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#000;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 0 0 1px rgba(255,255,255,.08)}
+.js .tvm-clip{position:absolute;inset:0;visibility:hidden}
+.js .tvm-clip.on{visibility:visible}
+.js .tvm-clip video{height:100%;border-radius:0;box-shadow:none}
+.js .tvm-clip figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.js .tvm-pick{display:grid;margin-top:22px;gap:0;align-items:start}
+.tvm-pick button{display:block;text-align:left;padding:14px 0 16px;border-top:1px solid #3A3B40;color:#8E8B86}
+.tvm-pick b{display:block;font:500 19px/1.3 var(--serif);letter-spacing:-.008em;color:#B5B2AC}
+.tvm-pick span{display:block;margin-top:4px;font:400 15px/1.45 var(--serif)}
+.tvm-pick button:hover b{color:#F4F1EC}
+.tvm-pick [aria-selected=true]{border-top:2px solid #F4F1EC;padding-top:13px;color:#C9C5BD}
+.tvm-pick [aria-selected=true] b{color:#F4F1EC}
+.tvm-pick button:focus-visible{outline:2px solid #F4F1EC;outline-offset:4px;border-radius:2px}
+@media (min-width:700px){
+  .tvm-stage{grid-template-columns:repeat(3,1fr)}
+  .js .tvm-pick{grid-template-columns:repeat(3,1fr);gap:32px}
+  .tvm-pick button{padding-top:16px}.tvm-pick [aria-selected=true]{padding-top:15px}
+}
+.tv-small{margin-top:36px;font:400 13px/1.45 var(--sans);color:#9A978F}
+@media (max-width:599px){
+  .v3-tv .tv-listen{margin-left:-24px;margin-right:-24px}
+  .v3-tv .tv-listen img{border-radius:0}
+  .v3-tv .tv-pick-lead{margin-top:48px}
+  .js .tvm-stage{margin:0 -24px;border-radius:0;box-shadow:none}
+}
+
+/* ---- pictures of the app: real captures in a plain frame (final pass) ---- */
+.cap{margin:0;flex:none}
+.cap-frame{width:208px;padding:5px;border-radius:35px;background:#26272B;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 0 0 1px rgba(255,255,255,.07)}
+.cap-frame img{display:block;width:100%;height:auto;border-radius:30px}
+.cap figcaption{margin-top:12px;text-align:center;font:650 var(--label-size)/1.2 var(--sans);letter-spacing:var(--label-track);text-transform:uppercase;color:var(--tertiary)}
+/* sessions: three screens in a row; on a phone they scroll sideways, one and a bit in view */
+.v3-session .lead{max-width:34em}
+.caps{display:flex;gap:20px;margin:36px -24px 0;padding:0 24px 4px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:24px;scrollbar-width:none}
+.caps::-webkit-scrollbar{display:none}
+.caps .cap{scroll-snap-align:start}
+@media (min-width:760px){.caps{margin:44px 0 0;padding:0;gap:48px;overflow:visible}}
+/* one picture beside one line */
+.feat-grid{display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+.feat-grid>*{min-width:0}
+.feat-pic .cap{margin:0 auto;width:max-content}
+@media (min-width:760px){.feat-grid{max-width:860px;grid-template-columns:minmax(0,1fr) 218px;gap:72px;align-items:center}.feat-pic .cap{margin:0}}
+.v3-ask .request{margin-top:22px}
+/* the rules about notes: two sentences, quiet */
+.v3-trust{margin-top:64px;padding-top:16px;border-top:var(--hair) solid var(--rule);max-width:40em}
+.v3-trust p{margin-top:8px;font:400 17px/1.5 var(--serif);color:var(--secondary)}
+
+/* ---- #questions ---- */
+#questions .acc{margin-top:28px}
+
+/* ---- #waitlist, the close ---- */
+.v3-wait{text-align:center}
+.v3-wait .big{margin-left:auto;margin-right:auto;max-width:16em}
+.v3-wait .lead{margin:0 auto}
+.v3-wait .wl{margin-top:28px}
+
+/* ---- notices ---- */
+.v3 .fine{margin-top:88px}
+.v3 .fine p+p{margin-top:8px}
+
+/* a cover file that hasn't arrived: visible on purpose */
+.cv-missing{display:flex;align-items:center;justify-content:center;flex:none;border:1px dashed #F2B8B5;border-radius:2px;
+  font:700 8px/1 var(--sans);letter-spacing:.06em;color:#F2B8B5;background:transparent;outline:0}
+.iphone.cv-missing{border-radius:46px;font-size:11px}
+
+@media (max-width:599px){.v3 .block{margin-top:88px}.v3 .v3-session{margin-top:72px}}
+.nw{white-space:nowrap}
