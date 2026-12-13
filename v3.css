@@ -340,3 +340,11 @@ html.v3 body{position:relative}
 /* 48 s a cycle (owner 2026-12-13: "rotates too slowly"; was 180 s): about 3.7° a second at its fastest, slow enough to stay calm behind the hero. */
 @media (prefers-reduced-motion:reduce){.hr-disc .ring{animation:none}}
 @media (max-width:599px){.hr-disc .ring{animation:none}}   /* phones: still, as approved in round 5 */
+
+/* Duo and iPad in portrait (owner 2026-12-13, Duo portrait screenshot: the ring filled the top half and pushed
+   the hero below it). In tall mid-width screens the ring tucks into the top-right corner, smaller, and the
+   lockup starts beside it, so the hero reads on the first screen. */
+@media (min-width:600px) and (max-width:1100px) and (orientation:portrait){
+  .hr-stage{--d:74vw;--cx:calc(100% - var(--d)*.02);--cy:calc(40px + var(--d)*.18)}
+  .hr{padding-top:calc(74vw*.58);min-height:0}
+}
