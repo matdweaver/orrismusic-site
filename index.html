@@ -7,7 +7,7 @@
 <title>Orris: picks what to play tonight from the records you have</title>
 <meta name="description" content="Orris picks what to play tonight from the records you already have, and sets it out like a small magazine. For iPhone, iPad and Apple TV. Coming soon.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="site.css?v=13"></head>
+<link rel="stylesheet" href="site.css?v=14"></head>
 <body>
 <div class="wrap">
 <header class="mast">
@@ -17,14 +17,15 @@
   </g></svg><span>Orris</span></a>
   <nav aria-label="Sections"><a href="#listen">While you listen</a><a href="#rules">Rules</a><a href="/support.html">Support</a></nav>
 </header>
-
+</div>
 <main>
+<div class="wrap">
 <section class="hero">
   <div class="hero-text">
-    <p class="label">For people who collect records · iPhone, iPad and Apple TV</p>
+    <p class="label">For people who collect records<span class="sep"> · </span><span class="plat">iPhone, iPad and Apple TV</span></p>
     <h1>Orris picks what to play tonight from the records you already have.</h1>
     <p class="lead">It plans evenings of listening and sets them out like a small magazine.</p>
-    <p class="actions"><a class="open" href="#cover" data-turn>Turn the page <span aria-hidden="true">›</span></a></p>
+    <p class="actions"><a class="open" href="#cover" data-turn>Turn the page <span aria-hidden="true">›</span></a><span class="label ink">Coming soon</span></p>
   </div>
   <div class="cover-pager pager" id="cover" data-pager>
     <p class="label example-tag">Example · made-up records</p>
@@ -77,15 +78,6 @@
   </div>
 </section>
 
-<section class="block start" id="start">
-  <h2 class="big">How to start</h2>
-  <ol class="steps">
-    <li><span class="step-n">01</span><b>Add your records</b>Type them in, or bring in your list from Discogs.</li>
-    <li><span class="step-n">02</span><b>Get Orris</b>On iPhone or iPad, and on Apple TV if you have one.</li>
-    <li><span class="step-n">03</span><b>Start listening</b>Orris plans your first evenings from your records.</li>
-  </ol>
-  <p class="soon">Coming soon. The price isn’t set yet.</p>
-</section>
 
 <section class="block" id="notes">
   <h2 class="big">It says why it picked each record</h2>
@@ -108,12 +100,10 @@
   </div>
   <p class="caption">Made-up examples.</p>
 </section>
-</main>
 </div>
 
 <section id="listen" class="room">
   <div class="wrap">
-    <p class="label on-dark">While you listen</p>
     <h2 class="big on-dark">While a record plays</h2>
     <p class="lead on-dark narrow">Orris shows the song and about how long is left, on your phone or your TV.</p>
     <figure class="tv-shot"><img src="tv-listen.jpg" width="1920" height="1080" loading="lazy" alt="Orris on Apple TV: Night Ferry by Oda Brann on Side A with about 13 minutes left, the song Lamplighter at 2:47 of 9:46, and a note on what to listen for."></figure>
@@ -132,7 +122,6 @@
 </section>
 
 <div class="wrap">
-<main>
 <section class="block" id="rules">
   <h2 class="big">What Orris will and won’t do</h2>
   <div class="ww">
@@ -142,13 +131,20 @@
   <p class="more"><a href="/support.html">Questions and help ›</a></p>
 </section>
 
-<section class="close platforms">
-  <p class="platline">iPhone · iPad · Apple TV</p>
-  <p class="label ink">Coming soon</p>
+<section class="block start close" id="start">
+  <h2 class="big">How to start</h2>
+  <ol class="steps">
+    <li><span class="step-n">01</span><b>Add your records</b>Type them in, or bring in your list from Discogs.</li>
+    <li><span class="step-n">02</span><b>Get Orris</b>On iPhone or iPad, and on Apple TV if you have one.</li>
+    <li><span class="step-n">03</span><b>Start listening</b>Orris plans your first evenings from your records.</li>
+  </ol>
+  <p class="soon"><b>Coming soon</b> to iPhone, iPad and Apple TV. The price isn’t set yet.</p>
 </section>
 
 <p class="fine">Orris can bring in your list of records from Discogs. Orris is not part of Discogs. Apple TV, iPhone and iPad are trademarks of Apple Inc.</p>
+</div>
 </main>
+<div class="wrap">
 <footer><a href="/support.html">Support</a> · <a href="/privacy.html">Privacy</a> · © 2026 Orris</footer>
 </div>
 <script src="site.js?v=9" defer></script>

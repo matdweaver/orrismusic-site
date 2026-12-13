@@ -203,7 +203,7 @@ h1{font:600 40px/1.1 var(--serif);letter-spacing:-.01em;margin:18px 0 16px}
 .dn-plate{aspect-ratio:1/1.1;padding:16px}
 .dn-head{margin-top:18px;font:600 clamp(16px,3.2vw,26px)/1.15 var(--serif);color:var(--cream)}
 
-.platforms .platline{font:600 24px/1.3 var(--serif);margin-bottom:10px}
+
 .fine{margin-top:64px;font:400 13px/1.45 var(--sans);color:var(--tertiary);max-width:44em}
 footer{margin-top:24px;border-top:var(--hair) solid var(--rule);padding:20px 0 40px;font:400 13px/1.45 var(--sans);color:var(--tertiary)}
 
@@ -346,3 +346,38 @@ h1{font-size:56px}
 .pics3 figcaption{margin-top:10px;font:400 15px/1.4 var(--serif);color:#C9C5BD}
 .pics3 figcaption b{display:block;font:600 18px/1.3 var(--serif);color:#F4F1EC;margin-bottom:2px}
 @media (min-width:700px){.pics3{grid-template-columns:repeat(3,1fr)}.steps{grid-template-columns:repeat(3,1fr);gap:40px}}
+
+/* Homepage pass 3 (designer, 2026-12-12) */
+.hero .label .plat{white-space:nowrap}
+.actions .label.ink{font-size:12px}
+/* cover pager: room for the plate's shadow inside the scroller, so it isn't cut to a grey bar */
+.cover-pager{--bleed:24px}
+.cover-pager .pager-track{padding:0 var(--bleed) 32px;margin:0 calc(-1 * var(--bleed)) -20px;gap:calc(2 * var(--bleed) + 8px);scroll-padding-inline:var(--bleed)}
+/* section heads sized for what's under them now */
+.big{font-size:28px;line-height:1.15}
+.viz-head{font-size:22px;margin-top:56px}
+/* steps: rules colour, not copper (copper is for Orris's own marks) */
+.step-n{color:var(--tertiary)}
+.steps b{font-size:20px}
+.soon{margin-top:36px;padding-top:18px;border-top:var(--hair) solid var(--rule);font:400 19px/1.45 var(--serif);color:var(--secondary)}
+.soon b{font-weight:600;color:var(--ink)}
+.start.close{margin-top:96px}
+.fine{margin-top:72px}
+@media (max-width:599px){
+  .mast{margin-bottom:28px}
+  .hero h1{font-size:34px;line-height:1.1;margin:14px 0 12px}
+  .hero .lead{font-size:18px}
+  .hero .actions{margin-top:20px}
+  .hero .label .sep{display:none}.hero .label .plat{display:block;margin-top:4px}
+  .cover-pager{margin-top:28px}
+  .block{margin-top:88px}
+  .room{margin-top:88px;padding:64px 0 56px}
+}
+@media (min-width:900px){
+  .cover-pager{--bleed:32px}
+  .big{font-size:36px;line-height:1.1}
+  .viz-head{font-size:24px;margin-top:72px}
+  .block{margin-top:120px}
+  .room{margin-top:120px;padding:88px 0 88px}
+  .start.close{margin-top:120px}
+}
