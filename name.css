@@ -19,3 +19,8 @@ footer a[aria-current]{text-decoration:none;color:var(--ink)}
   .name-app{font-size:21px}
 }
 .mock-tag{position:absolute;left:auto;right:10px;top:10px;bottom:auto}
+
+/* v3: the home page's masthead (nav right, waitlist button) */
+.name-page .mast nav{margin-left:auto;margin-right:6px}
+.name-page .mast-open{display:inline-block;font-size:14px;padding:10px 16px}
+@media (max-width:599px){.name-page .mast-open{display:none}}

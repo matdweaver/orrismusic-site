@@ -123,3 +123,106 @@
 
 @media (max-width:599px){.v3 .block{margin-top:88px}.v3 .v3-session{margin-top:72px}}
 .nw{white-space:nowrap}
+
+/* ---- #sync: listening to find the place, beside "while it plays" ---- */
+.v3-sync{margin-top:72px}
+.sync-grid{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+.sync-grid>*{min-width:0}
+.v3-sync .big{font-size:30px}
+.v3-sync .caption{margin-top:14px;font-size:14px;max-width:34em}
+.sync-pic{margin:0;max-width:360px}
+.sync-pic img{display:block;width:100%;height:auto;border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 0 0 1px rgba(255,255,255,.07)}
+@media (min-width:760px){.sync-grid{max-width:860px;grid-template-columns:minmax(0,1fr) 300px;gap:72px;align-items:center}.v3-sync .big{font-size:34px}}
+@media (max-width:599px){.v3-sync{margin-top:64px}.v3-sync .big{font-size:26px}}
+
+/* ======== Album pass (owner 2026-12-13: "structure the website like an album") ========
+   An opening, Side A (choosing), Side B (listening), Apple TV, a close. Each chapter has its own ground;
+   with the script and motion allowed, the page's ground eases between them as a chapter reaches the
+   middle of the screen. Without either, each chapter simply paints its own ground. */
+body{background:#17181A}
+.ch{background:var(--own)}
+.js-tone body{background:var(--tone,#17181A);transition:background-color .9s ease}
+.js-tone .ch{background:transparent}
+.ch-open{padding-bottom:24px}
+.ch-a,.ch-b{padding:150px 0 130px}
+.ch-tv{padding:130px 0 150px}
+.ch-close{padding:130px 0 0}
+.ch-close footer{margin-top:28px}
+.side-label{margin-bottom:20px;color:#8E8B86}
+.ch .big{margin-top:0}
+@media (max-width:599px){.ch-a,.ch-b{padding:88px 0 80px}.ch-tv{padding:80px 0 88px}.ch-close{padding-top:88px}}
+.v3-sync{margin-top:110px}
+@media (max-width:599px){.v3-sync{margin-top:72px}}
+
+/* Side A: four screens laid out still, like a spread (owner: the scrolling demo was "tropey").
+   Wide screens: one row, alternate screens set a little lower. Phones: two by two. Nothing moves with scroll. */
+.spread{margin-top:44px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 20px}
+.spread li{min-width:0}
+.spread .cap-frame{width:100%;padding:4px;border-radius:24px}
+.spread .cap-frame img{border-radius:20px}
+.spread h3{margin-top:16px;font:500 17px/1.25 var(--serif);letter-spacing:-.008em;color:var(--ink)}
+.spread p{margin-top:4px;font:400 15px/1.45 var(--serif);color:var(--reading)}
+@media (min-width:900px){
+  .spread{grid-template-columns:repeat(3,minmax(0,218px));gap:0 56px;margin-top:56px}
+  .spread li:nth-child(even){margin-top:64px}
+  .spread .cap-frame{padding:5px;border-radius:35px}.spread .cap-frame img{border-radius:30px}
+  .spread h3{font-size:19px}.spread p{font-size:16px}
+}
+
+/* Reveals: artwork and supporting copy only, once, after a headline that is already there. */
+@media (prefers-reduced-motion:no-preference){
+  .rv-armed .rv{transition:opacity .6s ease,transform .6s ease}
+  .rv-armed .rv:not(.in){opacity:0;transform:translateY(14px)}
+}
+
+/* Technical detail, folded away */
+.more-detail{margin-top:30px;max-width:36em;border-top:var(--hair) solid var(--rule)}
+.more-detail summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;font:500 15px/1.3 var(--sans);color:var(--secondary)}
+.more-detail summary::-webkit-details-marker{display:none}
+.more-detail summary::after{content:"+";font:300 20px/1 var(--sans);color:var(--tertiary)}
+.more-detail[open] summary::after{content:"\2212"}
+.more-detail summary:hover{color:var(--ink)}
+.more-detail p{margin:0 0 14px;font:400 16px/1.5 var(--serif);color:var(--reading)}
+.more-detail a{color:var(--secondary)}
+.ch-a .more-detail{margin-top:56px}
+.v3-questions .more{margin-top:20px}
+.v3-wait{margin-top:110px}
+
+/* Apple TV: two pictures now; the Day is a time-lapse and says so on the clip */
+@media (min-width:700px){.tvm-stage{grid-template-columns:repeat(2,1fr)}.js .tvm-pick{grid-template-columns:repeat(2,1fr)}}
+.tvm-clip{position:relative}
+.tvm-note{position:absolute;right:12px;top:12px;z-index:1;padding:5px 9px;border-radius:999px;background:rgba(0,0,0,.55);
+  font:500 12px/1.2 var(--sans);color:#C9C5BD}
+.tv-listen video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;border-radius:10px}
+/* first paint after a refresh: the ground is set without easing in */
+.tone-now body{transition:none!important}
+
+/* Ask Orris: its own short section at the end of Side A, the request and the answer side by side */
+.v3-ask{margin-top:120px}
+.ask-grid{display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+.ask-grid>*{min-width:0}
+.ask-text .lead{max-width:28em}
+.ask-pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.ask-pics .cap-frame{width:100%;padding:4px;border-radius:24px}
+.ask-pics .cap-frame img{border-radius:20px}
+@media (min-width:900px){
+  .ask-grid{grid-template-columns:minmax(0,1fr) 460px;gap:72px;align-items:center}
+  .ask-pics{grid-template-columns:repeat(2,218px);gap:24px}
+  .ask-pics .cap-frame{padding:5px;border-radius:35px}.ask-pics .cap-frame img{border-radius:30px}
+}
+@media (max-width:599px){.v3-ask{margin-top:88px}}
+
+/* Ask Orris in motion: the one moving picture on Side A, given room */
+.ask-film{margin:0 auto;width:min(270px,78vw)}
+.ask-film .cap-frame{width:100%;padding:6px;border-radius:44px}
+.ask-film video{display:block;width:100%;height:auto;aspect-ratio:590/1278;border-radius:38px;background:#000}
+@media (min-width:900px){
+  .ask-grid{grid-template-columns:minmax(0,1fr) 300px;gap:96px}
+  .ask-film{width:300px;margin:0}
+}
+
+/* Ask Orris heading: the ways of asking share one cell, so the tallest sets the height at any width */
+.rot{display:grid}
+.rot>span{grid-area:1/1;opacity:0;transition:opacity 1.1s ease}
+.rot>span.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.rot>span{transition:none}}

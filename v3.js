@@ -84,3 +84,71 @@
     });
   });
 })();
+
+// Album pass: chapter grounds and reveals. Neither runs under reduced motion: each chapter then paints its
+// own ground and everything is simply there. Both start after load, once the browser has put a refreshed
+// page back where it was, so a mid-page refresh starts on the right ground and nothing already on screen
+// replays.
+(() => {
+  const root = document.documentElement;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const middle = { rootMargin: '-50% 0px -50% 0px' };
+  const start = () => {
+    if (still.matches || !('IntersectionObserver' in window)) return;
+    const chapters = [...document.querySelectorAll('[data-tone]')];
+    const centre = innerHeight / 2;
+    const here = chapters.find((c) => { const r = c.getBoundingClientRect(); return r.top <= centre && r.bottom > centre; }) || chapters[0];
+    root.classList.add('tone-now');               // no easing for the first ground
+    root.style.setProperty('--tone', here.dataset.tone);
+    root.classList.add('js-tone');
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('tone-now')));
+    const tones = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) root.style.setProperty('--tone', e.target.dataset.tone); }), middle);
+    chapters.forEach((c) => tones.observe(c));
+
+    const items = [...document.querySelectorAll('.rv')];
+    items.forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('in'); });
+    root.classList.add('rv-armed');
+    const reveal = new IntersectionObserver((es) => {
+      let n = 0;
+      es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.style.transitionDelay = `${0.12 * n++}s`;
+        e.target.classList.add('in');
+        reveal.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    items.filter((el) => !el.classList.contains('in')).forEach((el) => reveal.observe(el));
+  };
+  // scroll restoration lands by the load event; one frame later the position is settled
+  const go = () => requestAnimationFrame(start);
+  if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
+
+  // Single loops outside the stage (the TV listening screen): play only while in view, never under
+  // reduced motion, and load nothing until they first play.
+  document.querySelectorAll('video[data-inview]').forEach((v) => {
+    let seen = false;
+    const sync = () => { if (seen && !still.matches && !document.hidden) v.play().catch(() => {}); else v.pause(); };
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }, { threshold: 0.35 }).observe(v);
+    document.addEventListener('visibilitychange', sync);
+    still.addEventListener('change', sync);
+  });
+})();
+
+// Ask Orris heading (owner 2026-12-13: "we can use them all"): a calm crossfade through the ways of
+// asking, about four seconds each, only while in view. Reduced motion keeps the first.
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('[data-rotate] .rot').forEach((rot) => {
+    const ways = [...rot.children];
+    let i = 0, timer = null;
+    const step = () => { ways[i].classList.remove('on'); i = (i + 1) % ways.length; ways[i].classList.add('on'); };
+    const run = (on) => {
+      if (on && !timer && !still.matches && !document.hidden) timer = setInterval(step, 4000);
+      if (!on && timer) { clearInterval(timer); timer = null; }
+    };
+    let seen = false;
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(seen); }, { threshold: 0.6 }).observe(rot);
+    document.addEventListener('visibilitychange', () => run(seen && !document.hidden));
+    still.addEventListener('change', () => run(seen));
+  });
+})();
