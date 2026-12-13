@@ -65,6 +65,18 @@
       v.addEventListener('play', () => { if (!frame) frame = requestAnimationFrame(paint); });
       v.addEventListener('ended', () => { if (turns && t === active) choose(tabs[(i + 1) % tabs.length]); });
     });
+    // Chevrons on the picture (owner, 2026-12-13): the other way to say there is more than one. They step
+    // through the names exactly as the arrow keys do, so they choose, and stop the turns, the same way.
+    const stage = tvm.querySelector('.tvm-stage');
+    [['prev', -1, 'Previous picture', 'M15 5l-7 7 7 7'], ['next', 1, 'Next picture', 'M9 5l7 7-7 7']].forEach(([cls, step, label, d]) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = `tvm-chev tvm-${cls}`;
+      b.setAttribute('aria-label', label);
+      b.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+      b.addEventListener('click', () => pick(tabs[(tabs.indexOf(active) + step + tabs.length) % tabs.length]));
+      stage.appendChild(b);
+    });
     setLoop();
     tvm.querySelectorAll('.tvm-clip').forEach((f) => f.setAttribute('role', 'tabpanel'));
     new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }, { threshold: 0.35 })
