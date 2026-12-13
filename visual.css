@@ -1,0 +1,156 @@
+/* Visual pass (designer, 2026-12-13). MOCK-UP. Four token groups layered over pass two:
+   1 display type, 2 surface tiers, 3 elevation, 4 label scale. Sections are not restyled one by one. */
+
+/* Newsreader: OFL 1.1, Latin subset, weights 400–500, 58 KB. Already self-hosted by Needle's web app
+   (web/dist/fonts, BUILD_PLAN §170). Used only where New York isn't installed. */
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:400 500;font-display:swap;
+  src:url("fonts/newsreader-latin-400-500.woff2") format("woff2")}
+
+/* ---------- 1 + 2 + 3 + 4: the tokens ---------- */
+:root{
+  --serif:ui-serif,"New York","Newsreader",Georgia,serif;
+  --display-weight:500;
+  --display-track:-.022em;
+
+  --label-size:11.5px;
+  --label-track:.1em;
+
+  /* surfaces (light) */
+  --raised:var(--card);
+  --band:#0B0C0E;
+  --band-ink:#F4F1EC;
+
+  /* elevation (light): soft, layered, neutral */
+  --e1:0 1px 2px rgba(23,24,26,.05),0 6px 16px -4px rgba(23,24,26,.08);
+  --e2:0 1px 2px rgba(23,24,26,.06),0 10px 24px -6px rgba(23,24,26,.14),0 30px 60px -12px rgba(23,24,26,.16);
+  --e1-edge:var(--hair) solid var(--rule);
+  --e2-edge:0 0 0 0 transparent;
+}
+@media (min-width:0px){:root{
+  /* surfaces (dark), neutral-cool: ground #17181A < raised #202124 < device #26272B; the band drops below ground */
+  --raised:#202124;
+  --band:#0B0C0E;
+  /* elevation (dark): lighter surface + hairline top highlight, no drop shadows */
+  --e1:inset 0 1px 0 rgba(255,255,255,.05);
+  --e2:inset 0 1px 0 rgba(255,255,255,.09),0 0 0 1px rgba(255,255,255,.07);
+  --e1-edge:1px solid #2C2D31;
+}}
+.nr{--serif:"Newsreader",Georgia,serif}
+
+/* ---------- 1: display type ---------- */
+h1,.big,.viz-head,.cover-head,.page-head,.seq h3,.steps b,.notes3 h3,.pics3 figcaption b,.acc summary,.compare p,.rc-meta b{
+  font-family:var(--serif);font-weight:var(--display-weight);letter-spacing:var(--display-track)}
+.hero h1{font-size:58px;line-height:1.02;max-width:11.6em;margin:16px 0 18px}
+.big{font-size:42px;line-height:1.06}
+.cover-head,.page-head{letter-spacing:-.015em}
+.lead{line-height:1.45}
+@media (min-width:900px){
+  .hero{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:56px}
+  .hero-text{padding-top:28px}
+}
+@media (max-width:599px){
+  .hero h1{font-size:35px;line-height:1.06;letter-spacing:-.018em;max-width:none}
+  .big{font-size:30px;line-height:1.1}
+}
+.nr .hero h1{letter-spacing:-.018em}
+
+/* ---------- 4: label scale (sans, small caps register) ---------- */
+.label,.mh,.rc-num,.rc-k,.seq-n,.step-n,.ww h3,.faq-h,.folio,.example-tag,.hn-k{
+  font-size:var(--label-size);letter-spacing:var(--label-track)}
+.needs{font-size:14px}
+.ghost{font-weight:500}
+.open{font-weight:600;letter-spacing:-.005em}
+
+/* ---------- 2: surfaces ---------- */
+.room{background:var(--band)}
+@media (min-width:0px){
+  .room{border-top:1px solid #222327;border-bottom:1px solid #222327}
+  .rcard,.request,.app-sheet{background:var(--raised)}
+}
+
+/* ---------- 3: elevation, applied by level ---------- */
+/* page (e0): accordion, will/won't, steps, the request bubble: rules only, no lift */
+.request{box-shadow:none}
+/* card (e1): the note card */
+.rcard{box-shadow:var(--e1);border:var(--e1-edge)}
+/* device / plate (e2): the issue plate, the drawn phones, the film poster, the TV frame */
+.plate{box-shadow:var(--e2)}
+.iphone{box-shadow:var(--e2)}
+.poster{box-shadow:var(--e2)}
+.room .tv-shot img{border:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 0 0 1px rgba(255,255,255,.08)}
+.room .iphone{box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 0 0 1px rgba(255,255,255,.08)}
+.pics3 img{border:0;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+@media (min-width:0px){
+  .iphone{background:#26272B}
+  .poster{background:#0E0F11}
+}
+
+/* fixes after the first render */
+.hero h1{text-wrap:balance}
+.big{text-wrap:balance}
+:root{--e2:0 1px 2px rgba(23,24,26,.06),0 8px 20px -6px rgba(23,24,26,.14),0 22px 40px -16px rgba(23,24,26,.16)}
+@media (min-width:0px){:root{--e2:inset 0 1px 0 rgba(255,255,255,.09),0 0 0 1px rgba(255,255,255,.07)}}
+@media (min-width:900px){.cover-pager{--bleed:40px}}
+.shoot .review{top:auto;bottom:10px;left:10px;right:auto}
+
+/* ---------- Frosted glass, where the platform would use it (owner 2026-12-13: "Frosted glass is fine with me") ---------- */
+/* 1. The sticky header (variant): system chrome over scrolling content, as Safari and the app's bars do.
+      Paper at 78% under the blur keeps ink text at full contrast even over the black Apple TV band. */
+.sticky .mast-shell{background:color-mix(in srgb,var(--ground) 78%,transparent);
+  -webkit-backdrop-filter:saturate(170%) blur(20px);backdrop-filter:saturate(170%) blur(20px);
+  border-bottom:var(--hair) solid color-mix(in srgb,var(--rule) 80%,transparent)}
+@media (min-width:0px){.sticky .mast-shell{background:color-mix(in srgb,var(--ground) 72%,transparent);
+  box-shadow:inset 0 -1px 0 rgba(255,255,255,.06)}}
+/* 2. The film's play button: a control sitting on media, like the system player's. White glyph on a
+      dark-tinted glass disc, readable on light and dark frames alike. */
+.play{background:rgba(23,24,26,.38);-webkit-backdrop-filter:saturate(160%) blur(14px);backdrop-filter:saturate(160%) blur(14px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 0 0 1px rgba(255,255,255,.18),0 8px 24px rgba(0,0,0,.28)}
+.play::after{border-color:transparent transparent transparent #F4F1EC}
+/* New York's large optical size is already tight; one tracking value that suits both faces */
+:root{--display-track:-.012em}
+.nr .hero h1,.hero h1{letter-spacing:-.014em}
+
+/* ---------- Brand-first opening (variant ?open=brand; owner 2026-12-13: "Orris jumps right into features") ----------
+   The brand comes from the mark, display type, one image and space. One plain sentence; no tagline. */
+.brand-open{display:none}
+.brand .brand-open{display:block;text-align:center;padding-top:40px}
+.bo-lockup{display:flex;flex-direction:column;align-items:center}
+.bo-mark{width:104px;height:104px}                 /* canonical SVG, copper, unaltered */
+.bo-word{margin-top:10px;font:600 112px/0.95 var(--serif);letter-spacing:-.025em;color:var(--ink)}
+.bo-h{margin:34px auto 0;max-width:19em;font:400 36px/1.22 var(--serif);letter-spacing:-.008em;color:var(--secondary);text-wrap:balance}
+.bo-actions{justify-content:center;margin-top:30px}
+.bo-needs{margin-top:14px}
+.bo-stage{position:relative;margin:64px auto 0;max-width:1120px}
+.bo-video{display:block;width:100%;aspect-ratio:2.1/1;object-fit:cover;object-position:50% 58%;border-radius:12px;background:#0E0F11;box-shadow:var(--e2)}
+.bo-plate{position:absolute;right:48px;bottom:-56px;width:300px;aspect-ratio:1/1.12;text-align:left;padding:22px 20px}
+.bo-plate .cover-head{font-size:26px;margin-top:6px}
+.bo-plate .lines{font-size:15px}
+/* the old hero becomes the example-issue section: its lead beside the pager */
+.brand .hero{margin-top:150px}
+.brand .hero-text>:not(.lead){display:none}
+.brand .hero-text{padding-top:120px}
+.brand .hero-text .lead{font-size:24px;line-height:1.45;color:var(--reading)}
+@media (min-width:900px){.brand .wrap{max-width:1180px}}
+@media (max-width:599px){
+  .brand .brand-open{padding-top:8px}
+  .bo-mark{width:64px;height:64px}
+  .bo-word{font-size:68px}
+  .bo-h{margin-top:24px;font-size:25px;line-height:1.25}
+  .bo-actions{flex-direction:column;gap:18px}
+  .bo-stage{margin:40px -24px 0}
+  .bo-video{aspect-ratio:4/3;border-radius:0;object-position:58% 60%}
+  .bo-plate{right:24px;bottom:-72px;width:200px;padding:16px 14px}
+  .bo-plate .cover-head{font-size:19px}
+  .bo-plate .lines{font-size:12px}.bo-plate .mh{font-size:9.5px}
+  .brand .hero{margin-top:110px}
+  .brand .hero-text{padding-top:0}
+  .brand .hero-text .lead{font-size:20px}
+}
+@media (min-width:0px){.bo-video{box-shadow:var(--e2)}}
+/* Brand-first order: opening (cover as object) → the why → the browsable issue, so two plates never share a view */
+.brand main>.wrap:first-of-type{display:flex;flex-direction:column}
+.brand main>.wrap:first-of-type>.brand-open{order:1}
+.brand main>.wrap:first-of-type>.why{order:2;margin-top:200px}
+.brand main>.wrap:first-of-type>.hero{order:3;margin-top:140px}
+.brand main>.wrap:first-of-type>.film-a{order:4}
+@media (max-width:599px){.brand main>.wrap:first-of-type>.why{margin-top:150px}}

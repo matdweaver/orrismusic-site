@@ -2,7 +2,7 @@
 --cool:#2B3A58;--ox:#6B1B27;--forest:#1B4A35;--paperplate:#ECE9E2;--plate-shadow:0 10px 28px rgba(0,0,0,.16);
 --copper:#E5A363;--copper-ink:#9A5B22;--cream:#F3ECDD;--cream-soft:rgba(243,236,221,.8);--cream-faint:rgba(243,236,221,.64);
 --serif:ui-serif,"New York",Georgia,"Times New Roman",serif;--sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;--hair:1px}
-@media (prefers-color-scheme:dark){:root{--ground:#17181A;--ink:#F4F1EC;--reading:#D9D6D0;--secondary:#B5B2AC;--tertiary:#8E8B86;--rule:#2E2F33;--card:#202124;
+@media (min-width:0px){:root{--ground:#17181A;--ink:#F4F1EC;--reading:#D9D6D0;--secondary:#B5B2AC;--tertiary:#8E8B86;--rule:#2E2F33;--card:#202124;
 --cool:#202B42;--ox:#4D1924;--forest:#13382A;--paperplate:#232427;--copper-ink:#E5A363;--plate-shadow:0 10px 28px rgba(0,0,0,.45)}}
 @media (prefers-contrast:more){:root{--tertiary:var(--secondary)}}
 @media (min-resolution:2dppx){:root{--hair:.5px}}

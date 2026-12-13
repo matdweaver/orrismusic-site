@@ -1,0 +1,57 @@
+/* Why Orris, ring B (designer, 2026-12-13). MOCK-UP. Dark is the primary design; light is secondary.
+   One variable, --d (the canonical 1024-unit artboard, in CSS px), drives the ring, the crop, the groove field,
+   the text column's start and the type. The ring is the canonical paths, flat copper, unaltered. */
+
+html.ringB,html.ringB body{overflow-x:clip}
+html.ringB body{position:relative;background:#EEEBF0}                 /* paper pulled ~8% toward iris violet */
+@media (min-width:0px){html.ringB body{background:#1D1B25}} /* charcoal pulled toward violet; deep, not purple */
+
+/* Desktop and landscape tablet: ring off the left edge, vertically centred on the first screen.
+   d = min(118vh, 78vw); the ring's outer edge sits at 0.406d (0.04d centre offset + 0.366d outer radius),
+   so about 55% of the ring's width is always visible, at every size. */
+.ringB{--d:min(118vh,78vw);--cx:calc(var(--d)*.04);--cy:calc(50vh + 30px);--edge:calc(var(--cx) + var(--d)*.366);--gap:clamp(56px,7vw,160px)}
+
+.stage{position:absolute;top:0;left:0;width:100%;height:100vh;overflow:hidden;z-index:0;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent);mask-image:linear-gradient(to bottom,#000 78%,transparent)}
+.disc{position:absolute;width:var(--d);height:var(--d);left:calc(var(--cx) - var(--d)/2);top:calc(var(--cy) - var(--d)/2)}
+.disc svg{position:absolute;display:block}
+.disc .ring{inset:0;width:100%;height:100%;transform-origin:50% 50%;animation:drift 180s linear infinite;will-change:transform}
+.disc .grooves{left:-117.1875%;top:-117.1875%;width:334.375%;height:334.375%}
+.grooves g{stroke:#17181A;stroke-opacity:.075;stroke-width:1.8}
+@media (min-width:0px){.grooves g{stroke:#CFC8E6;stroke-opacity:.075}}
+
+/* The ring drifts: one turn in three minutes, about 2 degrees a second. The grooves stay still, so nothing moves under the text. */
+@keyframes drift{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.disc .ring{animation:none}}
+
+.mast-shell{position:relative;z-index:2}
+main.nameB{position:relative;z-index:1;display:flex;align-items:center;min-height:calc(100vh - 100px);
+  padding:0 clamp(24px,4vw,96px) 60px calc(var(--edge) + var(--gap));box-sizing:border-box}
+.nameB .name-text{max-width:clamp(30rem,40vw,64rem)}
+.nameB .name-text h1{font-size:clamp(56px,4.2vw,104px)}
+.nameB .name-iris{font-size:clamp(27px,2vw,46px);max-width:21em}
+.nameB .name-app{font-size:clamp(19px,1.4vw,30px);max-width:28em}
+.ringB footer{position:relative;z-index:1}
+
+/* Narrow and portrait (phones, portrait tablets): the ring is cropped off the top-right corner,
+   beside the heading, at the same visible share, mirrored. Text runs full measure below it. */
+@media (max-width:899px),(orientation:portrait) and (max-width:1100px){
+  .ringB{--d:min(122vw,80vh);--cx:calc(100vw - var(--d)*.04);--cy:calc(var(--d)*.16)}
+  .stage{height:calc(var(--d)*.9)}
+  main.nameB{display:block;min-height:0;padding:max(24px,calc(var(--d)*.5 - 100px)) 24px 120px}
+  .nameB .name-text{max-width:34rem}
+  .nameB .name-text h1{font-size:clamp(44px,9vw,72px)}
+  .nameB .name-iris{font-size:clamp(25px,4.4vw,34px)}
+  .nameB .name-app{font-size:clamp(19px,3vw,24px)}
+}
+
+/* The stage runs the full page height, so the groove field ends with the page rather than at a clipped edge;
+   no mask on the stage, so the ring stays flat copper top to bottom. */
+.stage,.ringB .stage{top:0;bottom:0;height:auto;-webkit-mask-image:none;mask-image:none}
+
+/* Narrow but wide enough to show the mast's nav (600px and up): the ring drops just below the mast so it never
+   crosses the nav, still cropped off the right edge; the text starts where the ring's arc has curved away to the right. */
+@media (min-width:600px) and (max-width:899px),(min-width:600px) and (orientation:portrait) and (max-width:1100px){
+  .ringB{--d:min(92vw,80vh);--cy:calc(72px + var(--d)*.366)}
+  main.nameB{padding-top:calc(var(--d)*.677 - 28px)}
+}

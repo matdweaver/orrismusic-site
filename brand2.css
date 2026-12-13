@@ -1,0 +1,47 @@
+/* Pass four (designer, 2026-12-13): the brand opening. MOCK-UP.
+   The wordmark is outlined artwork (New York Semibold via CoreText, geometry per LOCKUP_SPEC.md:
+   mark frame = 1.06 × wordmark, gap 0.08 ×, ring centred on the cap-height midline), never the page's text font. */
+.lockup-svg{display:block;width:auto;color:var(--ink)}
+.lockup-art{display:inline-flex}
+.lockup-art .lockup-svg{height:27.6px}                     /* = 1.06 × a 26px wordmark, the app's masthead size */
+@media (min-width:900px){.lockup-art .lockup-svg{height:29.2px}}
+
+.brand2 .brand-open{display:block;text-align:center;padding-top:36px}
+.b2-lockup{display:flex;justify-content:center}
+.b2-svg{height:68px}                                        /* a 64px wordmark */
+.b2-h{margin:44px auto 0;max-width:15em;font:500 52px/1.08 var(--serif);letter-spacing:-.016em;color:var(--ink);text-wrap:balance}
+.b2-lead{margin:18px auto 0;max-width:28em;font:400 21px/1.45 var(--serif);color:var(--secondary);text-wrap:balance}
+.b2-film{margin:56px auto 0;max-width:1120px}
+.b2-film .poster{border-radius:14px}
+.b2-film img{aspect-ratio:16/9;object-fit:cover}
+.b2-film figcaption{margin-top:12px;text-align:center;font:500 13px/1.3 var(--sans);color:var(--tertiary)}
+/* the film lives here now: neither of pass two's placements */
+.brand2 .film-a,.brand2 .film-b{display:none!important}
+/* the brand opening already shows the issue in the film frame; keep the browsable issue third */
+.brand2 main>.wrap:first-of-type>.why{margin-top:170px}
+@media (max-width:599px){
+  .brand2 .brand-open{padding-top:12px}
+  .b2-svg{height:46px}
+  .b2-h{margin-top:30px;font-size:33px;line-height:1.1;max-width:11em}
+  .b2-lead{font-size:18px}
+  .b2-film{margin:36px -24px 0}
+  .b2-film .poster{border-radius:0}
+  .b2-film img{aspect-ratio:4/3;object-position:80% 50%}   /* crop to the iPad; the frame's own caption falls away */
+  .brand2 main>.wrap:first-of-type>.why{margin-top:120px}
+}
+/* the large lockup is the brand moment; the header lockup would repeat it a few lines above */
+.brand2 .mast .lockup-art{visibility:hidden}
+.brand2.sticky .mast .lockup-art{visibility:visible}
+.b2-film picture{display:block}
+@media (max-width:599px){.b2-film img{aspect-ratio:1180/860;object-position:50% 50%}.brand2 .mast{padding-top:10px;margin-bottom:0}}
+
+/* Pass five: the film's own covers (app-drawn, flat ground, one motif) replace the CSS specimen sleeves */
+.cv{display:block;flex:none;width:38px;height:38px;border-radius:2px;object-fit:cover}
+.mini-records .cv{width:38px;height:38px}
+.as-rows .cv{width:38px;height:38px}
+.cv-big{width:76px;height:76px}
+.now-sheet .cv-now{width:118px;height:118px;margin-top:12px;border-radius:3px}
+.cv{outline:1px solid rgba(23,24,26,.08);outline-offset:-1px}
+/* Pass six: rich covers; a hairline that holds on both pages (Small Hours sits near the dark ground) */
+@media (min-width:0px){.cv{outline-color:rgba(255,255,255,.1)}}
+.inline-more{white-space:nowrap;font:600 15px/1 var(--sans);text-decoration:none;border-bottom:var(--hair) solid currentColor;padding-bottom:2px;margin-left:4px;color:var(--ink)}

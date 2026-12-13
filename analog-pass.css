@@ -1,0 +1,139 @@
+/* Analog review pass (designer, 2026-12-13). MOCK-UP: layered over an unchanged copy of site.css. */
+
+/* Review controls: not part of the site */
+.review{position:fixed;right:12px;bottom:12px;z-index:50;max-width:330px;padding:10px 12px;border-radius:8px;background:#B3261E;color:#fff;font:500 11px/1.35 var(--sans);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.review-k{font-weight:700;letter-spacing:.08em;margin-bottom:6px}
+.review-row{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:3px}
+.review-row span{width:100%;opacity:.8}
+.review a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:2px 8px}
+.review a.on{background:#fff;color:#B3261E}
+
+
+/* Masthead: the email button exists only in the sticky variant */
+.mast-open{display:none;font-size:14px;padding:10px 16px}
+.sticky .mast-shell{position:sticky;top:0;z-index:20;background:var(--ground);border-bottom:var(--hair) solid var(--rule)}
+.sticky .mast{padding:12px 0;margin-bottom:0}
+.sticky .mast-open{display:inline-block}
+.sticky .lockup{font-size:22px}
+.sticky .hero{padding-top:48px}
+@media (min-width:900px){.sticky .mast nav{margin-left:auto;margin-right:8px}}
+@media (max-width:599px){.sticky .mast{flex-wrap:nowrap}.sticky .mast-open{font-size:13px;padding:9px 14px}.sticky .hero{padding-top:28px}}
+
+/* Hero: requirements line under the button */
+.needs{margin-top:8px;font:400 14px/1.4 var(--sans);color:var(--tertiary)}
+.hero-note{display:none}
+.heronote .hero-note{display:block;margin-top:34px;max-width:26em;padding-top:14px;border-top:var(--hair) solid var(--rule)}
+.hn-k{font:650 11px/1.2 var(--sans);letter-spacing:.08em;color:var(--copper-ink)}
+.hn-p{margin-top:6px;font:400 18px/1.45 var(--serif);color:var(--reading)}
+@media (max-width:899px){.heronote .hero-note{display:none}}
+
+/* Example issue: sides on each record line */
+.mini-records li{gap:12px}
+.mr-t{flex:1;min-width:0}
+.mr-s{flex:none;font:650 11px/1 var(--sans);letter-spacing:.08em;color:var(--cream-faint)}
+
+/* Film behind a poster, one play button; A or B placement */
+.film-b{display:none}
+.film-is-b .film-a{display:none}.film-is-b .film-b{display:block}
+.poster{position:relative;border-radius:10px;overflow:hidden;box-shadow:var(--plate-shadow);background:#0E0F11}
+.poster img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.play{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:rgba(244,241,236,.94);box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.play::after{content:"";position:absolute;left:31px;top:24px;border-style:solid;border-width:14px 0 14px 22px;border-color:transparent transparent transparent #17181A}
+.poster video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+@media (max-width:599px){.play{width:60px;height:60px;margin:-30px 0 0 -30px}.play::after{left:24px;top:18px;border-width:12px 0 12px 18px}.poster{border-radius:6px}}
+
+/* The why, as one sequence: ask → answer → note */
+.why .lead{max-width:30em}
+.seq{margin-top:36px;display:grid;gap:44px}
+.seq h3{margin-top:8px;font:600 20px/1.25 var(--serif)}
+.seq-n{font:650 12px/1 var(--sans);letter-spacing:.08em;color:var(--tertiary)}
+.seq li{padding-top:14px;border-top:var(--hair) solid var(--rule)}
+.seq .request{margin-top:16px;margin-bottom:0;max-width:100%}
+.seq .also{margin-top:12px}
+.seq .rcard{margin-top:16px}
+.seq-p{margin-top:14px;font:400 16px/1.5 var(--serif);color:var(--secondary)}
+.seq .iphone{margin:18px auto 0}
+@media (min-width:900px){
+  .seq{grid-template-columns:1fr 300px 1fr;gap:40px;align-items:start}
+  .seq .iphone{margin-top:18px}
+}
+
+/* A drawn iPhone */
+.iphone{--scr:var(--ground);--sheet:var(--card);--k:var(--tertiary);--t:var(--ink);--s:var(--secondary);--r:var(--reading);--ln:var(--rule);--you:#2F7898;
+  width:300px;max-width:100%;aspect-ratio:9/19.3;border-radius:46px;background:#0E0F11;padding:9px;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+@media (min-width:0px){.iphone{--you:#79B4CF;box-shadow:0 0 0 1px #2E2F33,0 18px 40px rgba(0,0,0,.4)}}
+.iphone-dark{--scr:#17181A;--sheet:#202124;--k:#8E8B86;--t:#F4F1EC;--s:#B5B2AC;--r:#D9D6D0;--ln:#2E2F33;box-shadow:0 0 0 1px #2A2B2F,0 18px 40px rgba(0,0,0,.5)}
+.scr-app{position:relative;height:100%;border-radius:38px;overflow:hidden;background:var(--scr);color:var(--t);font-family:var(--sans)}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:14px 26px 0 30px;font:600 13px/1 var(--sans)}
+.sb i{width:22px;height:10px;border-radius:3px;border:1.5px solid currentColor;opacity:.8}
+.app-lock{display:flex;align-items:center;gap:3px;margin:16px 0 0 18px;font:600 18px/1 var(--serif)}
+.app-lock .mark{width:17px;height:17px;margin:0;transform:none}
+.app-plate{margin:12px 14px 0;height:110px;border-radius:6px;background:var(--cool);padding:12px 14px;color:var(--cream)}
+.app-plate .mh{font-size:9px}
+.ap-head{margin-top:14px;font:600 21px/1.1 var(--serif)}
+.app-sheet{position:absolute;left:5px;right:5px;bottom:5px;top:150px;border-radius:32px;background:var(--sheet);padding:16px 18px 0;box-shadow:0 -6px 24px rgba(0,0,0,.14)}
+.grab{display:block;width:36px;height:4px;border-radius:2px;background:var(--ln);margin:0 auto 10px}
+.ya-k{display:flex;align-items:center;gap:6px;font:650 9.5px/1 var(--sans);letter-spacing:.08em;color:var(--you)}
+.ya-k .bars{width:10px;height:8px;background:linear-gradient(currentColor 0 0) 0 0/100% 1.5px no-repeat,linear-gradient(currentColor 0 0) 0 3.3px/70% 1.5px no-repeat,linear-gradient(currentColor 0 0) 0 6.5px/45% 1.5px no-repeat}
+.ya-w{margin-top:5px;padding-right:28px;font:400 12.5px/1.35 var(--sans);color:var(--you)}
+.x{position:absolute;right:18px;top:30px;font:300 22px/1 var(--sans);color:var(--t)}
+.as-h{margin-top:12px;font:600 17px/1.2 var(--serif)}
+.as-why{margin-top:6px;font:400 12.5px/1.5 var(--serif);color:var(--r)}
+.as-k{margin-top:11px;font:650 9.5px/1 var(--sans);letter-spacing:.08em;color:var(--k)}
+.as-btns{display:flex;gap:8px;margin-top:8px}
+.as-btns span{flex:1;text-align:center;font:600 12px/1 var(--sans);padding:10px 0;border-radius:999px}
+.b-fill{background:var(--t);color:var(--sheet)}
+.b-line{border:1px solid var(--t)}
+.as-rows{margin-top:6px}
+.as-rows li{display:flex;align-items:flex-start;gap:9px;padding:7px 0}
+.as-rows .n{width:9px;padding-top:3px;font:500 10px/1 var(--sans);color:var(--s)}
+.as-rows .sl{width:38px;height:38px}
+.as-rows .t{flex:1;display:flex;flex-direction:column;gap:1px;font:400 11px/1.3 var(--sans);color:var(--s)}
+.as-rows b{font:600 14px/1.2 var(--serif);color:var(--t)}
+.as-rows em{font-style:normal;font-size:10px;color:var(--k)}
+.plus{width:22px;height:22px;border-radius:50%;border:1px solid var(--ln);text-align:center;font:400 15px/20px var(--sans);color:var(--s)}
+
+/* Current Session on iPhone */
+.now-sheet{top:44px}
+.on-k{font:650 9.5px/1 var(--sans);letter-spacing:.08em;color:var(--k)}
+.now-sheet .sl{display:block;width:118px;height:118px;margin-top:12px;border-radius:3px}
+.on-t{margin-top:12px;font:600 19px/1.15 var(--serif)}
+.on-a{margin-top:2px;font:400 12px/1.3 var(--sans);color:var(--s)}
+.on-folio{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-bottom:7px;border-bottom:1px solid var(--ln);font:650 9.5px/1 var(--sans);letter-spacing:.08em;color:var(--k)}
+.mic{width:7px;height:11px;border:1.4px solid var(--s);border-radius:4px;position:relative;margin-right:4px}
+.mic::after{content:"";position:absolute;left:50%;bottom:-5px;width:1.4px;height:4px;background:var(--s)}
+.on-tracks li{display:grid;grid-template-columns:22px 1fr auto;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--ln);font:400 10px/1.2 var(--sans);color:var(--k)}
+.on-tracks b{font:400 13px/1.2 var(--serif);color:var(--s)}
+.on-tracks em{font-style:normal}
+.on-tracks .cur b{font-weight:600;color:var(--t)}
+.on-tracks .bar{grid-column:2/4;height:3px;margin-top:7px;border-radius:2px;background:var(--ln);display:block}
+.on-tracks .bar i{display:block;width:28%;height:100%;border-radius:2px;background:var(--t)}
+.on-tracks small{grid-column:2/4;display:flex;justify-content:space-between;margin-top:4px;font:500 9.5px/1 var(--sans);color:var(--s)}
+.on-tracks .done b{color:var(--k)}
+.on-lk{margin-top:12px;font:650 9.5px/1.2 var(--sans);letter-spacing:.08em;color:#E5A363}
+.on-lp{margin-top:5px;font:400 12.5px/1.45 var(--serif);color:var(--r)}
+.listen-pair{align-items:center}
+.listen-pair .phone-now{width:260px;margin:0 auto}
+@media (min-width:900px){.listen-pair{grid-template-columns:minmax(0,1fr) 260px;gap:40px}}
+
+/* Drawn covers for records the site had no sleeve for (made up) */
+.c-harbour{background:#E9E4D8}.c-harbour::after{background:linear-gradient(#22262E 0 0) 22% 20%/11% 62% no-repeat,linear-gradient(#22262E 0 0) 22% 82%/46% 11% no-repeat}
+.c-saltroad{background:#D9CBB2}.c-saltroad::after{background:linear-gradient(#1F2A3A 0 0) 0 100%/100% 42% no-repeat,radial-gradient(circle at 70% 30%,#1F2A3A 0 13%,transparent 14%)}
+.c-ferry{background:#0F1636}.c-ferry::after{background:linear-gradient(#1E2A6A 0 0) 0 0/100% 15% no-repeat,repeating-linear-gradient(90deg,transparent 0 7%,#21C4D6 7% 11%,transparent 11% 14%) 50% 52%/86% 60% no-repeat,linear-gradient(#E0347A 0 0) 50% 88%/80% 6% no-repeat}
+
+/* Questions: will/won't, then a plain accordion */
+.faq-h{margin-top:56px;font:600 12px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--tertiary);padding-bottom:10px}
+.acc{max-width:44em;border-top:var(--hair) solid var(--rule)}
+.acc details{border-bottom:var(--hair) solid var(--rule)}
+.acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:16px 0;font:600 19px/1.3 var(--serif);color:var(--ink)}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";font:300 22px/1 var(--sans);color:var(--tertiary)}
+.acc details[open] summary::after{content:"−"}
+.acc details p{margin:-4px 0 18px;font:400 17px/1.53 var(--serif);color:var(--reading);max-width:36em}
+
+/* Close: the same button as the hero, one way to be told */
+.soon-close .actions{margin-top:18px}
+.soon-close .open{color:var(--ground)}
+/* In the rendered comps the controls shrink to the MOCK-UP label */
+.shoot .review{display:block;top:10px;bottom:auto;padding:6px 10px}.shoot .review-row{display:none}.shoot .review-k{margin:0}
+.shoot.sticky .review{top:auto;bottom:10px}
