@@ -393,3 +393,41 @@ h1{font-size:56px}
 .compare p{max-width:24em;padding:22px 0;border-top:var(--hair) solid var(--rule);border-bottom:var(--hair) solid var(--rule);font:500 24px/1.35 var(--serif);color:var(--ink)}
 .compare+.start.close{margin-top:72px}
 @media (min-width:900px){.compare p{font-size:30px}}
+
+/* orrismusic.com pass 4 (designer, 2026-12-12): real iPhone captures in place of HTML mocks.
+   Append to site.css as-is. Every image is a simulator capture with made-up records. */
+
+/* A framed capture: the frame and the page's ground are in the image, so no border or shadow here. */
+.shot{margin:0}
+.shot,.shot picture{display:block}
+.shot img{display:block;width:100%;height:auto}
+
+/* How to start: a phone over each step. Phones: the shot beside the words; wider: above them. */
+.steps-shots li{display:grid;grid-template-columns:108px 1fr;gap:18px;align-items:start}
+.steps-shots .step-shot{display:block;margin-top:4px}
+.steps-shots .step-text{display:block}
+@media (min-width:700px){
+  .steps-shots li{display:block;padding-top:24px}
+  .steps-shots .step-shot{max-width:236px;margin:0 0 22px -6px}
+}
+
+/* The Ask (#ask) and, once captured, the notes (#notes): the phone in the .split's second
+   column, in place of the HTML answer and card. */
+.feature .phone-shot{max-width:320px;margin:0 auto}
+.feature .phone-shot figcaption{text-align:center}
+@media (max-width:599px){.feature .phone-shot{max-width:300px}}
+
+/* While a record plays: on phones the TV picture is cut to its words, edge to edge. */
+@media (max-width:599px){
+  .room .tv-shot{margin-left:-24px;margin-right:-24px}
+  .room .tv-shot img{border-radius:0;border-left:0;border-right:0}
+}
+/* …and, once its capture exists, the phone beside the TV. */
+.listen-pair{display:grid;gap:28px;margin-top:36px;max-width:1040px}
+.listen-pair .tv-shot{margin-top:0}
+.listen-pair .phone-now{max-width:250px}
+@media (min-width:900px){.listen-pair{grid-template-columns:minmax(0,1fr) 230px;gap:36px;align-items:end}.listen-pair .phone-now{max-width:none}}
+
+/* Hero: the issue as the app shows it, paged with the existing pager (once the captures exist). */
+.cover-pager .page.shot{min-height:0;display:block}
+.cover-pager .page.shot img{max-width:380px;margin:0 auto}
