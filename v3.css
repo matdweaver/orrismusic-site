@@ -226,3 +226,113 @@ body{background:#17181A}
 .rot>span{grid-area:1/1;opacity:0;transition:opacity 1.1s ease}
 .rot>span.on{opacity:1}
 @media (prefers-reduced-motion:reduce){.rot>span{transition:none}}
+
+/* ======== Round 5 (owner 2026-12-13): the Why Orris ground, a higher black point, the ring as the hero ======== */
+body{background:#1D1B25}
+.js-tone body{background:var(--tone,#1D1B25)}
+/* nothing at true black: the film's and the TV's own panels sit just above the darkest chapter */
+.poster,.v3 .poster{background:#141519}
+.js .tvm-stage,.tvm-clip video,.tv-listen video,.ask-film video{background:#141519}
+.tv-shot img,.tvm-clip video,.js .tvm-stage{box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+
+/* masthead: one plain link to Why Orris, styled like the nav, visible on phones too */
+.mast-why{font:500 14px/1 var(--sans);color:var(--secondary);text-decoration:none}
+.mast-why:hover{color:var(--ink)}
+@media (min-width:600px){.v3 .mast nav{margin-right:0}.mast-why{margin:0 8px 0 18px}}
+@media (max-width:599px){.mast-why{margin-left:auto;padding:12px 0}}
+
+/* The ring hero: Why Orris's ring and groove field, mirrored off the right edge (Why Orris keeps the left),
+   drifting one turn in three minutes; still under reduced motion. The wordmark stands alone: the ring is the mark. */
+.ch-open{position:relative;overflow:clip}
+.ch-open .mast,.hr,.ch-open .b2-film{position:relative;z-index:1}
+.hr-stage{position:absolute;inset:0 0 auto 0;height:min(100vh,1000px);overflow:hidden;pointer-events:none;z-index:0;
+  --d:min(112vh,70vw);--cx:calc(100% - var(--d)*.04);--cy:calc(50% + 20px)}
+.hr-disc{position:absolute;width:var(--d);height:var(--d);left:calc(var(--cx) - var(--d)/2);top:calc(var(--cy) - var(--d)/2)}
+.hr-disc svg{position:absolute;display:block}
+.hr-disc .ring{inset:0;width:100%;height:100%;transform-origin:50% 50%;animation:hr-drift 180s linear infinite;will-change:transform}
+.hr-disc .grooves{left:-117.1875%;top:-117.1875%;width:334.375%;height:334.375%}
+.hr-disc .grooves g{stroke:#CFC8E6;stroke-opacity:.075;stroke-width:1.8}
+@keyframes hr-drift{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.hr-disc .ring{animation:none}}
+.hr{display:flex;align-items:center;min-height:calc(min(100vh,1000px) - 120px);padding:8px 0 40px}
+.hr-text{max-width:560px}
+.hr-word{display:block;height:64px;width:auto;color:var(--ink);margin-bottom:30px}
+.hr .plat{text-align:left;margin-top:0}
+.hr .b2-h{margin:14px 0 0;max-width:none;text-align:left;font-size:58px}
+.hr .b2-lead{margin:18px 0 0;text-align:left;max-width:26em}
+.hr .wl{margin:30px 0 0}
+.hr .wl-privacy,.hr .wl-msg{text-align:left;margin-left:0}
+.hr .needs{text-align:left}
+.ch-open:has(.hr) .b2-film{margin-top:24px}
+/* phones and portrait tablets: the ring is cropped off the top-right corner, the words run below it */
+@media (max-width:899px),(orientation:portrait) and (max-width:1100px){
+  .hr-stage{--d:min(122vw,80vh);--cx:calc(100% - var(--d)*.04);--cy:calc(var(--d)*.16);height:calc(var(--d)*.9)}
+  .hr{display:block;min-height:0;padding:calc(var(--d)*.42) 0 24px}
+  .hr-word{height:46px;margin-bottom:22px}
+  .hr .b2-h{font-size:38px}
+}
+@media (max-width:899px){.hr-stage{--d:min(122vw,80vh)}.hr{padding-top:calc(min(122vw,80vh)*.42)}}
+
+/* Hero: "coming soon" under the lede, a quiet line tied to the form rather than an eyebrow */
+.soon-line{margin:28px auto 0;font:500 15px/1.4 var(--sans);color:var(--secondary);text-align:center}
+.brand-open .soon-line+.wl{margin-top:12px}
+.hr .soon-line{margin-left:0;text-align:left}
+.hr .soon-line+.wl{margin-top:12px}
+.hr-word{margin-bottom:26px}
+.hr .b2-h{margin-top:0}
+
+/* ---- The middle range, 600–899 px (iPhone Duo open, small tablets; owner 2026-12-13: "the spacing is all
+   off"). Below 600 is the phone layout, 900 and up the desktop one. Here: a centred measure, the three
+   Side A screens in one row, text beside its picture, and the same rhythm as desktop at a smaller step. */
+@media (min-width:600px) and (max-width:899px){
+  .wrap{max-width:780px;margin:0 auto;padding:0 40px}
+  .ch-a,.ch-b{padding:120px 0 110px}
+  .ch-tv{padding:110px 0 120px}
+  .ch-close{padding-top:110px}
+  .big{font-size:36px;line-height:1.1}
+  .spread{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;margin-top:44px}
+  .spread li:nth-child(even){margin-top:40px}
+  .spread .cap-frame{padding:4px;border-radius:26px}.spread .cap-frame img{border-radius:22px}
+  .feat-grid,.sync-grid,.ask-grid{grid-template-columns:minmax(0,1fr) auto;gap:44px;align-items:center;max-width:none}
+  .feat-pic .cap{margin:0}
+  .feat-pic .cap-frame{width:200px}
+  .sync-pic{width:250px}
+  .ask-film{width:230px;margin:0}
+  .v3-sync,.v3-ask{margin-top:100px}
+  .v3-wait{margin-top:96px}
+}
+
+/* Middle range masthead: the five section links, Why Orris and the button on one line, never wrapped;
+   under 720 the section links go, as on phones. The ring drops below the masthead so no link sits on it. */
+@media (min-width:600px) and (max-width:899px){
+  .v3 .mast{flex-wrap:nowrap;gap:12px}
+  .v3 .mast nav{gap:14px;flex-wrap:nowrap}
+  .v3 .mast nav a,.mast-why{font-size:13px;white-space:nowrap}
+  .mast-why{margin:0 6px 0 10px}
+  .v3 .mast-open{white-space:nowrap;padding:9px 14px;font-size:13px}
+  .hr-stage{top:72px}
+  .hr{padding-top:calc(min(122vw,80vh)*.42 + 40px)}
+}
+@media (min-width:600px) and (max-width:719px){.v3 .mast nav{display:none}.mast-why{margin-left:auto}}
+
+/* Round 5 approved (owner 2026-12-13: "why orris also had radials"). Why Orris lets its groove field run the
+   whole page height, fading out through its own radial mask; home clipped it at the first screen. Same here:
+   the stage spans the page behind every chapter, same stroke and opacity as Why Orris, the ring itself
+   unchanged and still sized to the first screen. */
+html.v3,html.v3 body{overflow-x:clip}
+html.v3 body{position:relative}
+.ch-open{position:static;overflow:visible}
+.ch{position:relative}
+.ch>.wrap,.ch-open .mast,.hr,.ch-open .b2-film{position:relative;z-index:1}
+.ch.ch-open,.ch-open>.wrap{position:static}   /* so the stage measures against the page, not the column */
+.hr-stage{inset:0;height:auto;--cy:calc(min(100vh,1000px)/2 + 20px)}
+@media (max-width:899px),(orientation:portrait) and (max-width:1100px){.hr-stage{height:auto;--cy:calc(var(--d)*.16)}}
+@media (min-width:600px) and (max-width:899px){.hr-stage{top:0;--cy:calc(72px + var(--d)*.16)}}
+/* Phones: the home ring holds still, so it doesn't read as the same page as Why Orris */
+@media (max-width:599px){.hr-disc .ring{animation:none}}
+/* With the stage now page-tall it no longer clips the ring at the masthead, so in the middle range the ring
+   takes Why Orris's own geometry: its top edge sits just under the masthead. */
+@media (min-width:600px) and (max-width:899px),(min-width:600px) and (orientation:portrait) and (max-width:1100px){
+  .hr-stage{--d:min(92vw,80vh);--cy:calc(72px + var(--d)*.366)}
+  .hr{padding-top:calc(min(92vw,80vh)*.677 - 28px)}
+}
