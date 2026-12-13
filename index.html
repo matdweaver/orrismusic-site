@@ -7,7 +7,7 @@
 <title>Orris: picks what to play tonight from the records you have</title>
 <meta name="description" content="Orris picks what to play tonight from the records you already have, and sets it out like a small magazine. For iPhone, iPad and Apple TV. Coming soon.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="site.css?v=14"></head>
+<link rel="stylesheet" href="site.css?v=15"></head>
 <body>
 <div class="wrap">
 <header class="mast">
@@ -24,8 +24,9 @@
   <div class="hero-text">
     <p class="label">For people who collect records<span class="sep"> · </span><span class="plat">iPhone, iPad and Apple TV</span></p>
     <h1>Orris picks what to play tonight from the records you already have.</h1>
-    <p class="lead">It plans evenings of listening and sets them out like a small magazine.</p>
-    <p class="actions"><a class="open" href="#cover" data-turn>Turn the page <span aria-hidden="true">›</span></a><span class="label ink">Coming soon</span></p>
+    <p class="lead">It plans evenings from your shelf, says why it chose each record, and shows the side, song and time left while it plays.</p>
+    <p class="actions"><a class="open" href="mailto:support@orrismusic.com?subject=Tell%20me%20when%20Orris%20is%20out">Email me when it’s out</a><a class="ghost" href="#cover" data-turn>See an example issue <span aria-hidden="true">›</span></a></p>
+    <p class="label ink soon-hero">Coming soon</p>
   </div>
   <div class="cover-pager pager" id="cover" data-pager>
     <p class="label example-tag">Example · made-up records</p>
@@ -74,31 +75,42 @@
       <span class="folio" data-folio aria-live="polite">Cover</span>
       <button type="button" data-next aria-label="Next page">›</button>
     </div>
-    <p class="caption">Each session is one evening. A new issue comes every four weeks.</p>
+    <p class="rhythm">Each session is one evening: a few of your records in order, with a short introduction. A new issue comes every four weeks.</p>
   </div>
 </section>
 
 
-<section class="block" id="notes">
-  <h2 class="big">It says why it picked each record</h2>
-  <p class="lead narrow">Orris writes its notes with AI. You can also ask for records in your own words.</p>
-  <div class="two">
-    <div><p class="label colk">Notes on a record</p>
+<section class="block split feature" id="notes">
+  <div>
+    <h2 class="big">It says why it picked each record</h2>
+    <p class="lead">Each record gets a short note: why it’s here, a track to listen for, and what’s next. Orris writes the notes with AI, and says when it isn’t sure of a fact.</p>
+  </div>
+  <div>
       <div class="rcard open"><span class="rc-front"><i class="sl big s2"></i>
         <span class="rc-meta"><span class="rc-num">SESSION 01 · RECORD 2</span><b>Low Country</b><span>Wren &amp; Alder</span></span></span>
         <span class="rc-back">
           <span class="rc-k">WHY IT'S HERE</span><span class="rc-p">Two players after the solo piano. Still quiet.</span>
-          <span class="rc-k">LISTEN FOR · SIDE A, TRACK 2</span><span class="rc-p">The bass starts a moment late, on purpose.</span>
+          <span class="rc-k">LISTEN FOR · A2</span><span class="rc-p">The bass starts a moment late, on purpose.</span>
           <span class="rc-k">NEXT · GLASS SEASON</span><span class="rc-p">A little faster.</span>
-        </span></div></div>
-    <div><p class="label colk">Ask for records</p>
+        </span></div>
+    <p class="caption">Made-up example.</p>
+  </div>
+</section>
+
+<section class="block split feature" id="ask">
+  <div>
+    <h2 class="big">Ask in your own words</h2>
+    <p class="lead">Type what you’re in the mood for. Orris answers with records you own and says why.</p>
+    <p class="also">Or try “friends over, keep it familiar” or “one side before bed”.</p>
+  </div>
+  <div>
       <p class="request">something smoky for a rainy night</p>
       <div class="answer"><p class="kicker"><span class="bars" aria-hidden="true"></span>YOU ASKED</p><h3>Smoky records for a rainy night</h3>
         <ul><li><i class="sl s3"></i><span><b>Glass Season</b> · The Marrow Trio<em>Soft drums and a low saxophone.</em></span></li>
         <li><i class="sl s6"></i><span><b>Night Ferry</b> · Oda Brann<em>Long, slow sides.</em></span></li>
-        <li><i class="sl s2"></i><span><b>Low Country</b> · Wren &amp; Alder<em>Quiet enough to talk over.</em></span></li></ul></div></div>
+        <li><i class="sl s2"></i><span><b>Low Country</b> · Wren &amp; Alder<em>Quiet enough to talk over.</em></span></li></ul></div>
+    <p class="caption">Made-up example.</p>
   </div>
-  <p class="caption">Made-up examples.</p>
 </section>
 </div>
 
@@ -126,7 +138,7 @@
   <h2 class="big">What Orris will and won’t do</h2>
   <div class="ww">
     <div><h3>Will</h3><ul><li>Suggest only records you own.</li><li>Say why it chose each one.</li><li>Say when it isn’t sure of a fact.</li><li>Keep your notes apart from its own.</li></ul></div>
-    <div><h3>Won’t</h3><ul><li>Make up facts about your records.</li><li>Change your notes.</li><li>Guess what a record is worth.</li></ul></div>
+    <div><h3>Won’t</h3><ul><li>Make up facts about your records.</li><li>Change your notes.</li><li>Tell you what your records are worth.</li></ul></div>
   </div>
   <p class="more"><a href="/support.html">Questions and help ›</a></p>
 </section>
@@ -134,11 +146,11 @@
 <section class="block start close" id="start">
   <h2 class="big">How to start</h2>
   <ol class="steps">
-    <li><span class="step-n">01</span><b>Add your records</b>Type them in, or bring in your list from Discogs.</li>
-    <li><span class="step-n">02</span><b>Get Orris</b>On iPhone or iPad, and on Apple TV if you have one.</li>
+    <li><span class="step-n">01</span><b>Get Orris</b>On iPhone or iPad, and on Apple TV if you have one.</li>
+    <li><span class="step-n">02</span><b>Add your records</b>Type them in, or bring in your list from Discogs.</li>
     <li><span class="step-n">03</span><b>Start listening</b>Orris plans your first evenings from your records.</li>
   </ol>
-  <p class="soon"><b>Coming soon</b> to iPhone, iPad and Apple TV. The price isn’t set yet.</p>
+  <p class="soon"><b>Coming soon</b> to iPhone, iPad and Apple TV. The price isn’t set yet. Email <a href="mailto:support@orrismusic.com?subject=Tell%20me%20when%20Orris%20is%20out">support@orrismusic.com</a> and we’ll tell you when it’s out.</p>
 </section>
 
 <p class="fine">Orris can bring in your list of records from Discogs. Orris is not part of Discogs. Apple TV, iPhone and iPad are trademarks of Apple Inc.</p>
@@ -147,5 +159,5 @@
 <div class="wrap">
 <footer><a href="/support.html">Support</a> · <a href="/privacy.html">Privacy</a> · © 2026 Orris</footer>
 </div>
-<script src="site.js?v=9" defer></script>
+<script src="site.js?v=10" defer></script>
 </body></html>

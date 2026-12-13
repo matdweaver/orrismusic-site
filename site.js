@@ -23,7 +23,7 @@ document.querySelectorAll('[data-pager]').forEach((pager) => {
     folio.textContent = names[index];
     prev.disabled = index === 0;
     next.disabled = index === pages.length - 1;
-    if (turn) turn.firstChild.textContent = index === pages.length - 1 ? 'Back to the cover ' : 'Turn the page ';
+    if (turn) turn.firstChild.textContent = index === pages.length - 1 ? 'Back to the cover ' : index === 0 ? 'See an example issue ' : 'Next page ';
   };
   prev.addEventListener('click', () => show(index - 1));
   next.addEventListener('click', () => show(index + 1));

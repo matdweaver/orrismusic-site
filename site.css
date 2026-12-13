@@ -381,3 +381,12 @@ h1{font-size:56px}
   .room{margin-top:120px;padding:88px 0 88px}
   .start.close{margin-top:120px}
 }
+/* Marketing pass (2026-12-12): email button, example link, rhythm line, notes and Ask as features */
+.ghost{font:600 16px/1 var(--sans);color:var(--ink);text-decoration:none;border-bottom:var(--hair) solid var(--ink);padding-bottom:3px}
+.soon-hero{margin-top:14px;font-size:12px}
+.rhythm{margin-top:14px;font:400 17px/1.5 var(--serif);color:var(--reading);max-width:30em}
+.feature .lead{max-width:26em}
+.also{margin-top:14px;font:400 16px/1.5 var(--serif);color:var(--secondary)}
+.feature .caption{margin-top:10px}
+.feature .request{margin-bottom:12px}
+.soon a{color:inherit}
