@@ -3,7 +3,7 @@ document.querySelectorAll('[data-film]').forEach((poster) => {
   poster.querySelector('.play').addEventListener('click', () => {
     const video = document.createElement('video');
     video.controls = true; video.playsInline = true; video.autoplay = true;
-    video.src = 'orris-film.mp4?v=10';
+    video.src = 'orris-film.mp4?v=11';
     poster.replaceChildren(video);
     video.focus();
   });

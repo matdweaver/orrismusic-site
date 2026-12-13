@@ -79,3 +79,14 @@ html.mast-js .m3[data-mast="home"]:not(.show-mark) .mast .lockup-art{opacity:0;v
     background:rgba(20,21,27,.55);-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
     box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 }
+
+/* The legal lines and the footer (owner 2026-12-13: "the privacy stuff at the bottom should be smaller and
+   centered regardless"): one quiet centred block on every page and at every size. */
+.fine,.v3 .fine{max-width:46em;margin-left:auto;margin-right:auto;text-align:center;font:400 12px/1.5 var(--sans,-apple-system,system-ui,sans-serif);color:var(--tertiary,#8E8B86);text-wrap:pretty}
+.fine p,.v3 .fine p{font:inherit;color:inherit;margin:0}
+.fine p+p,.v3 .fine p+p{margin-top:8px}
+footer,.v3 footer,.ch-close footer{text-align:center;font:400 12px/1.5 var(--sans,-apple-system,system-ui,sans-serif)}
+footer a{font:inherit}
+/* Safari on iPad and iPhone inflates some text in landscape unless told not to; the legal block read at
+   nearly body size there. The type sizes on this site are set deliberately. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
