@@ -1,5 +1,4 @@
-// orrismusic.com: the example issue's pager and the TV picture switcher. Progressive: without this
-// file the issue's pages stack and every TV picture row shows. No analytics, no requests.
+// orrismusic.com: the example issue's pager. Progressive: without this file the pages still swipe. No analytics, no requests.
 document.documentElement.classList.add('js');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -36,16 +35,4 @@ document.querySelectorAll('[data-pager]').forEach((pager) => {
     if (e.key === 'ArrowLeft') { e.preventDefault(); show(index - 1); }
   });
   update();
-});
-
-// TV pictures: one at a time, chosen by name.
-document.querySelectorAll('[data-vzs]').forEach((slot) => {
-  const tabs = [...slot.querySelectorAll('[data-vz]')];
-  const panels = [...slot.querySelectorAll('.vz-panel')];
-  const select = (i) => {
-    tabs.forEach((t, j) => t.setAttribute('aria-selected', String(i === j)));
-    panels.forEach((p, j) => { p.hidden = i !== j; });
-  };
-  tabs.forEach((t, i) => t.addEventListener('click', () => select(i)));
-  select(0);
 });
