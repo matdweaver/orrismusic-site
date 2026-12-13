@@ -623,3 +623,8 @@ html.v3{overflow-x:hidden}
   .pr-foot{display:inline-block;margin-top:12px;vertical-align:baseline}
   .pr-foot[open]{display:block}
 }
+/* the referral's hairline spans the content width like the offer card above it; only the words keep a measure
+   (owner 2026-12-13: the short rule read as off-centre) */
+.pr-refer-row{margin-top:40px;padding-top:20px;border-top:var(--hair) solid var(--rule)}
+.pr-refer-row .pr-refer{margin:0;padding:0;border:0}
+@media (max-width:599px){.pr-refer-row{margin-top:20px;padding-top:14px}}
